@@ -4,6 +4,8 @@ Where everything stands, so work can resume from any machine. The full to-do lis
 
 ## Latest (5 Dec 2026)
 
+- **Sharing and security:** a share image for link previews (name, role, Open to work, eight store app icons), social and search tags with schema.org `Person` data, and security headers on Vercel: a strict Content-Security-Policy (inline code by hash only, kept in step with `index.html` by a test), HSTS, no framing, long caching for build assets and images.
+- **Showcase apps:** Tabkha, SANAD and The Maker's Market get weekly Dependabot pull requests (packages, plus GitHub Actions monthly); CI decides what merges. Each repo now has a `CLAUDE.md` pointing to the shared context hub.
 - **Coin gallery:** the Coins and banknotes page maps the collection: countries shaded by how many pieces come from each, click one to see its pieces, filter by kind and era, Numista links. It reads Collector's public export, which holds only the fields Eyad ticks (never notes or keys).
 - **Collector:** links pieces to the Numista catalogue (issuer, years, composition, references, pictures) with Eyad's own key kept on the device; sorts and groups pieces by era; backup and public export are now separate.
 
