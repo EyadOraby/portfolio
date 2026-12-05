@@ -21,6 +21,22 @@ for (const [name, path] of views) {
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(1500);
     await page.screenshot({ path: `screens/${info.project.name}-${name}.png` });
-    await page.screenshot({ path: `screens/${info.project.name}-${name}-full.png`, fullPage: true });
+    // Scroll through like a visitor, so scroll-triggered sections and counters play, and keep a
+    // picture of each screenful.
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    const step = Math.round((page.viewportSize()?.height ?? 900) * 0.9);
+    let index = 0;
+    for (let y = step; y < height && index < 40; y += step) {
+      await page.mouse.wheel(0, step);
+      await page.waitForTimeout(700);
+      index += 1;
+      await page.screenshot({
+        path: `screens/${info.project.name}-${name}-${String(index).padStart(2, "0")}.png`,
+      });
+    }
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    if (overflow > 0) console.log(`${info.project.name} ${name}: ${overflow}px wider than the screen`);
   });
 }
