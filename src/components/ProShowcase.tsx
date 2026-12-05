@@ -59,7 +59,7 @@ export function ProShowcase({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
         ))}
       </div>
       <p className="muted also">
-        {t("Also delivered:")} {alsoDelivered.join(", ")}.
+        {t("Also delivered:")} <bdi>{alsoDelivered.join(", ")}</bdi>.
       </p>
     </section>
   );

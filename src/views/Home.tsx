@@ -149,7 +149,7 @@ export function Home({
       >
         <div className="flagship-copy">
           <p className="insight-kicker">
-            {t("Flagship product")} · {flagship.context}
+            {t("Flagship")} · {flagship.context}
           </p>
           <h2 id="flagship-heading">{flagship.name}</h2>
           <p className="flagship-tagline">{flagship.tagline}</p>
