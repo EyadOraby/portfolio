@@ -1,46 +1,12 @@
 import { useEffect, useState } from "react";
 import { t } from "../i18n";
+import { readPieces, type Piece } from "../data/collection";
+import { CollectionGallery } from "./CollectionGallery";
 import { ArrowIcon } from "./Icons";
-
-/** One piece as exported by the Collector app (`collection.json`). */
-export type Piece = {
-  id: string;
-  kind: string;
-  country: string;
-  denomination: string;
-  year?: string;
-  notes?: string;
-  thumb?: string;
-};
 
 const APP = "https://eyadoraby.github.io/collector/";
 const APK = "https://github.com/EyadOraby/collector/releases/tag/android";
 const CODE = "https://github.com/EyadOraby/collector";
-
-/** Keeps only well-formed pieces from an untrusted JSON file. */
-export function readPieces(json: unknown): Piece[] {
-  const list = (json as { entries?: unknown })?.entries;
-  if (!Array.isArray(list)) return [];
-  return list.flatMap((e) => {
-    if (!e || typeof e !== "object") return [];
-    const p = e as Record<string, unknown>;
-    if (typeof p.id !== "string") return [];
-    const str = (v: unknown) => (typeof v === "string" ? v : "");
-    const thumb = str(p.thumb);
-    return [
-      {
-        id: p.id,
-        kind: str(p.kind) === "banknote" ? "banknote" : "coin",
-        country: str(p.country),
-        denomination: str(p.denomination),
-        year: str(p.year),
-        notes: str(p.notes),
-        // Only inline JPEGs from the app's own export.
-        thumb: thumb.startsWith("data:image/jpeg;base64,") ? thumb : undefined,
-      },
-    ];
-  });
-}
 
 export function CollectionShowcase() {
   const [pieces, setPieces] = useState<Piece[] | null>(null);
@@ -76,7 +42,7 @@ export function CollectionShowcase() {
           <h2 id="collection-heading">{t("I built an app for it")}</h2>
           <p className="muted">
             {t(
-              "Collector scans a coin or banknote, identifies the country, denomination and year with Claude, and keeps my notes on every piece: where it came from, its condition, the story.",
+              "Collector scans a coin or banknote, identifies the country, denomination and year with Claude, links it to the Numista catalogue, and keeps my notes on every piece: where it came from, its condition, the story.",
             )}
           </p>
           <div className="actions">
@@ -116,31 +82,17 @@ export function CollectionShowcase() {
         />
       </div>
 
-      <h3 className="collection-sub">{t("The cabinet")}</h3>
       {pieces === null ? null : pieces.length === 0 ? (
-        <p className="muted collection-empty">
-          {t(
-            "Empty for now: pieces show up here once they are scanned and exported from the app.",
-          )}
-        </p>
+        <>
+          <h3 className="collection-sub">{t("The cabinet")}</h3>
+          <p className="muted collection-empty">
+            {t(
+              "Empty for now: pieces show up here, on a world map, once they are exported from the app.",
+            )}
+          </p>
+        </>
       ) : (
-        <ul className="cabinet">
-          {pieces.map((p) => (
-            <li key={p.id} className="cabinet-piece" data-kind={p.kind}>
-              {p.thumb ? (
-                <img src={p.thumb} alt="" loading="lazy" />
-              ) : (
-                <span className="cabinet-blank" aria-hidden="true" />
-              )}
-              <strong>
-                {[p.denomination, p.country].filter(Boolean).join(" · ") ||
-                  t("Unnamed piece")}
-              </strong>
-              {p.year && <small>{p.year}</small>}
-              {p.notes && <p>{p.notes}</p>}
-            </li>
-          ))}
-        </ul>
+        <CollectionGallery pieces={pieces} />
       )}
     </section>
   );

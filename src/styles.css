@@ -3580,6 +3580,35 @@ a.widget:active {
   font-size: 0.85rem;
   color: var(--muted);
 }
+.cabinet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+/* The gallery map: countries shaded by how many pieces come from each. */
+.coin-map .land-coins {
+  fill: var(--accent);
+  fill-opacity: var(--level);
+  cursor: pointer;
+  transition: fill-opacity 0.2s var(--ease), opacity 0.3s var(--ease);
+}
+.coin-map .land-coins:hover,
+.coin-map .land-coins.is-focus {
+  fill-opacity: 1;
+  stroke: var(--text);
+  stroke-width: 0.8;
+}
+.coin-map .land-coins:focus-visible {
+  outline: none;
+  stroke: var(--text);
+  stroke-width: 1.4;
+}
+.coin-map .land-coins.is-dim {
+  opacity: 0.45;
+}
 @media (max-width: 760px) {
   .collection-hero {
     grid-template-columns: 1fr;

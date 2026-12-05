@@ -95,3 +95,68 @@ test("the coin cabinet explains it is empty", async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText(/Empty for now/)).toBeVisible();
 });
+
+test("the coin gallery maps the pieces and filters by country", async ({
+  page,
+}) => {
+  await page.route("**/collection.json", (route) =>
+    route.fulfill({
+      json: {
+        entries: [
+          {
+            id: "a",
+            kind: "coin",
+            country: "Egypt",
+            denomination: "1 pound",
+            year: "2019",
+            era: "2000 onward",
+            notes: "private note",
+            numista: {
+              id: 6286,
+              title: "1 Pound - Tutankhamun",
+              url: "https://en.numista.com/catalogue/pieces6286.html",
+              reference: "KM# 940",
+            },
+          },
+          {
+            id: "b",
+            kind: "banknote",
+            country: "Egypt",
+            denomination: "10 piastres",
+            year: "1293 AH",
+            era: "1800s",
+          },
+          {
+            id: "c",
+            kind: "banknote",
+            country: "Spain",
+            denomination: "100 pesetas",
+            year: "1953",
+            era: "1950 to 1999",
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto("/#off-duty/coins-and-banknotes");
+  const cabinet = page.locator(".cabinet");
+  await expect(cabinet.locator("li")).toHaveCount(3);
+  await expect(page.getByText("private note")).toHaveCount(0);
+  await expect(
+    cabinet.getByRole("link", { name: /Numista · KM# 940/ }),
+  ).toHaveAttribute("href", /numista\.com\/catalogue\/pieces6286/);
+
+  // Click Egypt on the map: only its pieces stay.
+  await page.getByRole("button", { name: "Egypt: 2" }).click();
+  await expect(cabinet.locator("li")).toHaveCount(2);
+  await expect(cabinet.getByText("100 pesetas · Spain")).toHaveCount(0);
+
+  // The country list does the same, and an era narrows it further.
+  await page
+    .getByRole("group", { name: "Filter by country" })
+    .getByRole("button", { name: /All countries/ })
+    .click();
+  await page.getByRole("button", { name: "1950 to 1999" }).click();
+  await expect(cabinet.locator("li")).toHaveCount(1);
+  await expect(cabinet.getByText("100 pesetas · Spain")).toBeVisible();
+});

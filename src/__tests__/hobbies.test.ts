@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { readPieces } from "../components/CollectionShowcase";
+import {
+  countByCountry,
+  countryKey,
+  erasIn,
+  normalise,
+  readPieces,
+} from "../data/collection";
 import { cars } from "../data/cars";
 import { home, regions, visited } from "../data/travel";
 
@@ -57,6 +63,86 @@ describe("collection", () => {
     expect(pieces[1].thumb).toBeUndefined();
     expect(readPieces(null)).toEqual([]);
     expect(readPieces({ entries: "x" })).toEqual([]);
+  });
+
+  it("reads the public fields and never notes or foreign links", () => {
+    const [p, q] = readPieces({
+      entries: [
+        {
+          id: "a",
+          kind: "coin",
+          country: "Egypt",
+          denomination: "1 pound",
+          year: "2019",
+          era: "2000 onward",
+          material: "Bimetallic",
+          description: "Tutankhamun",
+          notes: "From my grandfather",
+          numista: {
+            id: 6286,
+            title: "1 Pound - Tutankhamun",
+            url: "https://en.numista.com/catalogue/pieces6286.html",
+            reference: "KM# 940",
+          },
+        },
+        { id: "b", numista: { url: "https://evil.example/numista.com/" } },
+      ],
+    });
+    expect(p).toMatchObject({
+      year: "2019",
+      era: "2000 onward",
+      material: "Bimetallic",
+      description: "Tutankhamun",
+      numista: { reference: "KM# 940" },
+    });
+    expect(JSON.stringify(p)).not.toContain("grandfather");
+    expect(q.numista).toBeUndefined();
+  });
+
+  it("puts every way of writing a country on the map", async () => {
+    const { countries } = await import("../data/worldMap");
+    const names = new Set(countries.map((c) => normalise(c.name)));
+    for (const name of [
+      "Egypt",
+      "Spain",
+      "England",
+      "UK",
+      "USA",
+      "United States",
+      "UAE",
+      "Czech Republic",
+      "Ivory Coast",
+      "Turkey",
+      "Saudi Arabia",
+      "The Netherlands",
+    ]) {
+      expect(names.has(countryKey(name)), name).toBe(true);
+    }
+    expect(names.has(countryKey("Atlantis"))).toBe(false);
+  });
+
+  it("counts pieces per country and lists eras oldest first", () => {
+    const pieces = readPieces({
+      entries: [
+        { id: "a", country: "Egypt", era: "2000 onward" },
+        { id: "b", country: "egypt", era: "1800s" },
+        { id: "c", country: "UK", era: "Ancient" },
+        { id: "d", country: "England" },
+        { id: "e", country: "" },
+        { id: "f", country: "Spain", era: "Some new era" },
+      ],
+    });
+    expect(countByCountry(pieces)).toEqual([
+      { key: "egypt", name: "Egypt", count: 2 },
+      { key: "united kingdom", name: "UK", count: 2 },
+      { key: "spain", name: "Spain", count: 1 },
+    ]);
+    expect(erasIn(pieces)).toEqual([
+      "Ancient",
+      "1800s",
+      "2000 onward",
+      "Some new era",
+    ]);
   });
 });
 
