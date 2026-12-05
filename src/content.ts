@@ -366,6 +366,37 @@ const phone = (src: string, alt: string): Shot => ({ src: `/shots/${src}.webp`, 
 
 export const projects: Project[] = [
   {
+    slug: "dojo-desk",
+    name: "Dojo Desk",
+    kind: "Web",
+    context: "SaaS product · white-label",
+    tagline: "Run a martial arts or sports academy: members, classes, attendance, belts and payments, with each academy's own brand.",
+    problem:
+      "Academies in Egypt run on notebooks, WhatsApp groups and spreadsheets: nobody knows who has paid, who stopped coming, or which belt a child is on, and every owner wants it in their own name.",
+    approach:
+      "A multi-tenant Next.js app on Supabase, built phone-first for coaches and members. Security lives in the database: row-level security on every table, admin permissions split by area, money records that are append-only, and SQL functions that make payments and sign-ups idempotent. Each academy sets its own name, colour, plans, branches and belt ladders.",
+    outcome:
+      "Every role has its screens (owner, admins by area, coach, member, guardian) in English and Arabic, with four layers of automated tests in CI: database tests on a full local Supabase, an access matrix for every table and role, unit tests, and signed-in end-to-end tests on phone and desktop.",
+    highlights: [
+      "Several admins, each limited to members, timetable, attendance, gradings, payments or reports",
+      "Invoices per billing period, overdue list and idempotent payments in cash, InstaPay or card",
+      "Weekly timetable, one-tap attendance, belt promotions, and a family portal for parents",
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase", "Postgres", "Row-level security", "Playwright", "Vitest"],
+    links: [],
+    shots: [
+      desktop("dojo-overview", "Dojo Desk overview: members, money and attendance, revenue by month and members at risk"),
+      phone("dojo-coach-today", "Coach's Today on a phone: today's class with one-tap attendance"),
+      desktop("dojo-payments", "Payments: overdue invoices with days late and amounts owed"),
+      phone("dojo-family-home", "Family portal in Arabic: next classes, amount to pay and belts"),
+      desktop("dojo-members", "Members list with search, status filter, plan and age band"),
+      phone("dojo-family-progress", "A parent switches between children to see belt history and training"),
+      desktop("dojo-timetable", "Weekly timetable with coaches, levels and places per class"),
+      phone("dojo-attendance", "Attendance for a class: who is on the mat, and search to add more"),
+    ],
+    accent: "#b3202e",
+  },
+  {
     slug: "rsvp-studio",
     name: "RSVP Studio",
     kind: "Web",
@@ -536,7 +567,7 @@ export const metrics: { value: number; decimals?: number; suffix: string; label:
   { value: 17, suffix: "", label: "apps shipped to the stores" },
   { value: 4.8, decimals: 1, suffix: "★", label: "Spark, from 244 ratings" },
   { value: 3, suffix: "+ yrs", label: "Flutter in production" },
-  { value: projects.length, suffix: "", label: "open-source projects" },
+  { value: projects.filter((project) => project.links.some((link) => link.label === "Code")).length, suffix: "", label: "open-source projects" },
 ];
 
 export type Pastime = {
