@@ -1,0 +1,38 @@
+name: Screens
+
+# Full-page screenshots of every view at desktop and phone sizes, saved on an orphan branch
+# screens/<run> for design reviews. Run by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screens:
+    name: Screenshots
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Screenshots
+        run: npx playwright test -c playwright.screens.config.ts || echo "::warning::Some screenshots failed"
+      - name: Save on an orphan branch
+        env:
+          BRANCH: screens/${{ github.run_number }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/shots" && cp -r screens/. "$RUNNER_TEMP/shots/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "$BRANCH"
+          git rm -rq --cached .
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r "$RUNNER_TEMP/shots/." .
+          git add -A
+          git commit -qm "Screens, run ${{ github.run_number }}"
+          git push -q origin "$BRANCH"
