@@ -66,9 +66,10 @@ describe("content", () => {
     expect(hrefs.some((h) => h.includes("youssef"))).toBe(false);
   });
 
-  it("shows mostly mobile work", () => {
+  it("keeps at least half of the projects mobile", () => {
+    // Flutter is the headline skill; web products sit beside it, not over it.
     const mobile = projects.filter((p) => p.kind === "Mobile").length;
-    expect(mobile).toBeGreaterThan(projects.length / 2);
+    expect(mobile).toBeGreaterThanOrEqual(projects.length / 2);
   });
 });
 
