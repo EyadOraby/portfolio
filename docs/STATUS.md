@@ -1,6 +1,11 @@
 # Status across projects
 
-Where everything stands, so work can resume from any machine. The full to-do list and workflow are in [PLAN.md](PLAN.md). Updated 2026-11-23.
+Where everything stands, so work can resume from any machine. The full to-do list and workflow are in [PLAN.md](PLAN.md). Updated 2026-12-05.
+
+## Latest (5 Dec 2026)
+
+- **Coin gallery:** the Coins and banknotes page maps the collection: countries shaded by how many pieces come from each, click one to see its pieces, filter by kind and era, Numista links. It reads Collector's public export, which holds only the fields Eyad ticks (never notes or keys).
+- **Collector:** links pieces to the Numista catalogue (issuer, years, composition, references, pictures) with Eyad's own key kept on the device; sorts and groups pieces by era; backup and public export are now separate.
 
 ## Latest (23 Nov 2026)
 

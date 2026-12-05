@@ -52,7 +52,8 @@ The goal is work that looks designed by a person, not generated.
   - [x] Travelling: a world map (Natural Earth, public domain) lighting up the 29 countries and territories Eyad has visited, flight lines from Egypt, region filters and passport stamps
   - [x] Cars: a new page with a showroom of real photos (Wikimedia Commons, CC BY-SA, credited on the page; backgrounds removed on this PC) of a Golf R, Audi RS3, RS6 Avant and Cupra Formentor VZ5, plus a drag strip reaction game using the same cars. The earlier 3D models were dropped: Eyad preferred real photos
   - [x] Coins and banknotes: a spinning coin, the new Collector app (github.com/EyadOraby/collector) and a cabinet that reads `public/collection.json` exported from the app
-- [ ] Fill the cabinet: scan pieces in Collector (with an Anthropic API key in its Settings), export, and drop the file in as `public/collection.json`
+  - [x] Gallery (2026-12-05): a world map shaded by how many pieces come from each country, click a country or pick an era to filter the cabinet, Numista links. Lives here rather than in Collector's web build: no server, the map outlines were already here (portfolio#57, collector#4)
+- [ ] Fill the cabinet: scan pieces in Collector (Anthropic key, and a Numista key for catalogue details, in its Settings), then Settings → Public gallery → Export, and drop the file in as `public/collection.json`. Only the fields ticked there are published; notes and keys never are
 - [ ] Hobby details still general: chess, martial arts, basketball, football
 - [x] Designed background: the hero scene (phone of shipped apps, laptop, the character pointing), plus the room, hire card and Say hello
 - [x] Professional part (with the suit character on the card): a bright "hire card" (white shirt on the dark suit) with an Open to work status on Experience, plus an Open to work badge on the home hero
@@ -123,6 +124,7 @@ The goal is work that looks designed by a person, not generated.
 - [x] Lighthouse pass (mobile): screenshots to WebP with half-width copies and srcset (2.66 MB to 1.22 MB), non-blocking font stylesheets, eager first case image, Projects / Off the clock / CV loaded on demand, contrast and accessible-name fixes. Performance: home 85 to 93, Experience 86 to 92, Projects 78 to 81, Cars 59 to 88; accessibility 100 on all four
 - [x] Browser tests with Playwright on desktop and phone (home, Experience, command palette, Arabic, travel map, garage, drag strip, coin cabinet), in CI on every pull request
 - [x] Collector: search, a countries map shaded by count, and import of a collection.json export
+- [x] Collector: Numista catalogue details (own key, kept on the device), sorting and filtering by era, and a separate private backup and public gallery export
 - [x] Explorations 04 (flinging a card with physics) and 05 (numbers inside Arabic, with layout tests that measure glyph positions)
 - [x] Tabkha, SANAD, The Maker's Market: moved off the deprecated Material import to material_ui, analyzer findings to zero in all three, and new flow tests. Coverage: Tabkha 51.3% to 69.7%, SANAD 81.9% to 88.7%, The Maker's Market 84.1% to 91.3%. Found and fixed: SANAD's request progress labels overflowed at 160% text; Tabkha's generated l10n delegates broke Arabic under material_ui
 - [x] Arabic for the Cars page and the 29-country travel text; a test fails if any hobby or interest is missing its Arabic
