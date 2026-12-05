@@ -20,6 +20,14 @@ export const uiArabic: Record<string, string> = {
   // Home
   "See all my apps": "كل تطبيقاتي",
   "Beyond the day job": "خارج العمل اليومي",
+  "Flagship product": "المنتج الرئيسي",
+  "Read the case study": "اقرأ دراسة الحالة",
+  Stack: "التقنيات",
+  "Row-level security on every table": "سياسات وصول على كل جدول",
+  "Layers of automated tests in CI": "طبقات من الاختبارات الآلية في CI",
+  "Roles, admins split by area": "أدوار، والمشرفون مقسّمون حسب المجال",
+  "Phone-first, right-to-left ready": "للهاتف أولًا، وجاهز للعربية",
+  "EN · AR": "عربي · EN",
   "I also build open-source and freelance products.": "أبني أيضًا منتجات مفتوحة المصدر ومشاريع حرة.",
   "A multi-event RSVP builder live on Vercel, plus Flutter apps with web demos you can open right now.":
     "منشئ دعوات RSVP يعمل على Vercel، وتطبيقات Flutter بعروض ويب يمكنك فتحها الآن.",
