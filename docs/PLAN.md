@@ -130,6 +130,8 @@ The goal is work that looks designed by a person, not generated.
 - [x] Arabic for the Cars page and the 29-country travel text; a test fails if any hobby or interest is missing its Arabic
 - [x] Projects page: its code and first screenshot start loading at once (inline preload in index.html, kept in step by a test). Performance 81 to 85; the image's start delay 2.3 s to 0.3 s
 - [x] Tabkha admin consoles tested (accept an order, sold out, add a dish, approve a restaurant); found and fixed the add-dish dialog disposing its text fields while still closing. Coverage 72.0%
+- [x] Share image, social and search tags, security headers with a hash-only CSP (portfolio#58)
+- [x] Dependabot and CLAUDE.md in Tabkha, SANAD and The Maker's Market (tabkha_app#23, grad#26, makers-market#19)
 - [ ] Optional: custom domain, and a Resend key for RSVP emails
 - [ ] Phone notifications: run `/config` in Claude Code on the computer
 
