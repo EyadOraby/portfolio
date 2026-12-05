@@ -529,21 +529,6 @@ export const projects: Project[] = [
     ],
     accent: "#5fa35a",
   },
-  {
-    slug: "lookfinder",
-    name: "Lookfinder",
-    kind: "Mobile",
-    context: "Technical assessment",
-    tagline: "Location and deals browsing built with a clean BLoC architecture.",
-    problem: "A timed assessment: show deals by location with clean, reviewable architecture.",
-    approach: "One BLoC per feature, repositories over a Dio API layer, and shared design constants.",
-    outcome: "A codebase reviewers can follow in minutes, with each feature isolated and testable.",
-    highlights: ["BLoC per feature", "Repository and API layer with Dio", "Reusable design constants"],
-    stack: ["Flutter", "BLoC", "Dio"],
-    links: [],
-    shots: [],
-    accent: "#9b7cf0",
-  },
 ];
 
 /** Headline numbers for the home screen. */
