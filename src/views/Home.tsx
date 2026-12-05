@@ -12,6 +12,7 @@ import {
   MailIcon,
   SearchIcon,
 } from "../components/Icons";
+import { Frame } from "../components/Frame";
 import { Playground } from "../components/Playground";
 import { LangToggle } from "../components/LangToggle";
 import { ProShowcase } from "../components/ProShowcase";
@@ -33,6 +34,17 @@ const live = projects.flatMap((p) =>
 );
 
 const allSkills = skills.flatMap((g) => g.items);
+
+// The first project is the flagship: shown large on the home page.
+const flagship = projects[0];
+const flagshipWide = flagship.shots.find((s) => s.device === "desktop");
+const flagshipTall = flagship.shots.find((s) => s.device === "phone");
+const flagshipProof = [
+  ["RLS", "Row-level security on every table"],
+  ["4", "Layers of automated tests in CI"],
+  ["5", "Roles, admins split by area"],
+  ["EN · AR", "Phone-first, right-to-left ready"],
+] as const;
 
 export function Home({
   onPalette,
@@ -128,6 +140,50 @@ export function Home({
 
       <ProShowcase />
 
+      <section
+        className="flagship"
+        aria-labelledby="flagship-heading"
+        data-reveal="up"
+        onPointerMove={spotlight}
+        style={{ "--accent": flagship.accent } as React.CSSProperties}
+      >
+        <div className="flagship-copy">
+          <p className="insight-kicker">
+            {t("Flagship")} · {flagship.context}
+          </p>
+          <h2 id="flagship-heading">{flagship.name}</h2>
+          <p className="flagship-tagline">{flagship.tagline}</p>
+          <dl className="flagship-proof">
+            {flagshipProof.map(([value, label]) => (
+              <div key={label}>
+                <dt>{t(value)}</dt>
+                <dd>{t(label)}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="flagship-stack" aria-label={t("Stack")}>
+            {flagship.stack.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <a className="button" href={`#projects/${flagship.slug}`}>
+            {t("Read the case study")} <ArrowIcon />
+          </a>
+        </div>
+        <div className="flagship-visual">
+          {flagshipWide && (
+            <div className="flagship-wide">
+              <Frame shot={flagshipWide} />
+            </div>
+          )}
+          {flagshipTall && (
+            <div className="flagship-tall">
+              <Frame shot={flagshipTall} />
+            </div>
+          )}
+        </div>
+      </section>
+
       <aside
         className="insight"
         aria-labelledby="side-heading"
@@ -143,7 +199,7 @@ export function Home({
           )}
         </p>
         <div className="insight-links">
-          {projects.slice(0, 5).map((p) => (
+          {projects.slice(1, 6).map((p) => (
             <a
               key={p.slug}
               href={`#projects/${p.slug}`}

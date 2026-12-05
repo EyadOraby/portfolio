@@ -28,6 +28,8 @@ body {
 
 body {
   min-height: 100dvh;
+  /* Tilted frames and animations must never make the page scroll sideways on a phone. */
+  overflow-x: clip;
   background:
     radial-gradient(56rem 36rem at 88% -12%, rgba(88, 110, 255, 0.16), transparent 62%),
     radial-gradient(44rem 30rem at -8% 108%, rgba(208, 138, 154, 0.12), transparent 60%),
