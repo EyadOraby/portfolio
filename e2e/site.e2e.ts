@@ -55,6 +55,19 @@ test("Arabic switches the page to right to left", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
 });
 
+test("Arabic pages fit the screen while sections slide in", async ({ page }) => {
+  // Right to left, anything pushed past the left edge makes the page scroll sideways, and
+  // phones zoom out to fit it. Checked before the sections below the fold have been revealed.
+  for (const path of ["/?lang=ar", "/?lang=ar#off-duty"]) {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, `${path} is wider than the screen`).toBeLessThanOrEqual(0);
+  }
+});
+
 test("the travel map marks 29 places", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/#off-duty/travelling");

@@ -107,7 +107,7 @@ export function Home({
                 />
               </a>
             ))}
-            <a href="#work" className="intro-dock-more">
+            <a href="#work" className="intro-dock-more" aria-label={t("See all my apps")}>
               +{proApps.length - 9}
             </a>
           </div>
