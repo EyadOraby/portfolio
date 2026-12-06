@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { experience, hobbies, interests, metrics, proApps, principles, profile, projects, skills } from "../content";
 import { filterCommands, holdProgress, parseHash, wrapIndex } from "../lib";
+import { shotSources, thumbSrc } from "../components/Frame";
 
 describe("content", () => {
   it("has the three views' content", () => {
@@ -46,6 +47,17 @@ describe("content", () => {
     for (const shot of projects.flatMap((p) => p.shots)) {
       expect(files).toContain(shot.src);
       expect(shot.alt.length).toBeGreaterThan(10);
+    }
+  });
+
+  it("has the smaller copies of every screenshot: phone or half size, and a thumbnail", () => {
+    const files = Object.keys(import.meta.glob("../../public/shots/*.webp")).map((f) =>
+      f.replace("../../public", ""),
+    );
+    for (const shot of projects.flatMap((p) => p.shots)) {
+      const [small] = shotSources(shot).srcSet.split(" ");
+      expect(files).toContain(small);
+      expect(files).toContain(thumbSrc(shot));
     }
   });
 

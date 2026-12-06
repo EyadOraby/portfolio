@@ -15,6 +15,11 @@ export function shotSources(shot: Shot) {
   };
 }
 
+/** A 200px-wide copy for the thumbnail strip (`-thumb.webp`), shown about 70px wide. */
+export function thumbSrc(shot: Shot) {
+  return shot.src.replace(/\.webp$/, "-thumb.webp");
+}
+
 /** A screenshot inside a phone or browser frame. */
 export function Frame({
   shot,

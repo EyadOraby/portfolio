@@ -1,7 +1,7 @@
 import { t } from "../i18n";
 import { DeskScene } from "../components/DeskScene";
 import { useEffect, useState } from "react";
-import { Frame } from "../components/Frame";
+import { Frame, thumbSrc } from "../components/Frame";
 import { ArrowIcon } from "../components/Icons";
 import { Lightbox } from "../components/Lightbox";
 import { useReveal } from "../components/hooks";
@@ -92,7 +92,7 @@ function CaseStudy({ project, first = false }: { project: Project; first?: boole
                     aria-label={s.alt}
                     onClick={() => setSelected(i)}
                   >
-                    <img src={s.src} alt="" loading="lazy" decoding="async" />
+                    <img src={thumbSrc(s)} alt="" loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>
