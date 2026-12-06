@@ -19,6 +19,7 @@ export const uiArabic: Record<string, string> = {
   "Nothing matches": "لا توجد نتائج لـ",
   // Home
   "See all my apps": "كل تطبيقاتي",
+  "more apps": "تطبيقات أخرى",
   "Beyond the day job": "خارج العمل اليومي",
   Flagship: "المشروع الرئيسي",
   "Read the case study": "اقرأ دراسة الحالة",

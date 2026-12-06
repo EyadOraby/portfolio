@@ -51,6 +51,9 @@ body::before {
 #root {
   position: relative;
   z-index: 1;
+  /* body's overflow-x is handed to the viewport (html is visible), so it doesn't clip: clip here.
+     clip makes no scroll container, so sticky and fixed elements behave as before. */
+  overflow-x: clip;
 }
 
 h1,
@@ -1036,6 +1039,17 @@ a.widget:active {
 
 [data-reveal="right"] {
   transform: translateX(34px);
+}
+
+/* Right to left, content slides in from the other side. Shifted the LTR way, a box past the
+   left edge would make the whole page scroll sideways (left overflow scrolls in RTL), and phones
+   would zoom out until every chapter had been revealed. */
+[dir="rtl"] [data-reveal="left"] {
+  transform: translateX(34px);
+}
+
+[dir="rtl"] [data-reveal="right"] {
+  transform: translateX(-34px);
 }
 
 [data-reveal].revealed {
@@ -2240,6 +2254,17 @@ a.widget:active {
     opacity: 0;
     transform: translateX(-16px);
   }
+}
+
+@keyframes slide-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+[dir="rtl"] .shell-side {
+  animation-name: slide-in-rtl;
 }
 
 @keyframes spin {

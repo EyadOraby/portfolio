@@ -546,10 +546,15 @@ button.widget:hover {
 }
 
 .intro-dock-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
   font: 600 0.85rem ui-monospace, Consolas, monospace;
   color: var(--muted);
   text-decoration: none;
-  padding: 0 0.4rem;
 }
 
 .intro-dock-more:hover {
