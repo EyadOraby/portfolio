@@ -1000,6 +1000,34 @@ a.widget:active {
   max-width: 46rem;
 }
 
+/* Projects: the intro beside Eyad at his desk at home (stacked on phones). */
+.projects-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.desk-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Rises into the empty space beside the page title, so the intro keeps its place. */
+  margin-top: -96px;
+}
+
+@media (max-width: 720px) {
+  .projects-intro {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .desk-scene {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
+
 .view h2 {
   margin: 3.5rem 0 1.2rem;
   font-size: 1.45rem;

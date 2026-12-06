@@ -86,4 +86,3 @@ Full results, Lighthouse scores and open findings: [TEST_REPORT.md](TEST_REPORT.
 ## Next ideas
 
 - Connect Tabkha and SANAD data to Firebase so it is shared between users
-- Illustrated character of Eyad on the portfolio: see `docs/CHARACTER_PLAN.md`

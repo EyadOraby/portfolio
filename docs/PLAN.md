@@ -44,6 +44,7 @@ The goal is work that looks designed by a person, not generated.
   - [x] Drawn by hand as vector shapes (no image generator): `src/components/Character.tsx`, three outfits (suit, hoodie, travel/sport) and three poses (stand, wave, point)
   - [x] Scenes: one per corner of the room, plus the suit pose on the hire card
   - [x] Home hero tile: a waving head-and-shoulders portrait; Say hello section: pointing at the contact links
+  - [x] Projects: the freelance scene from the plan, Eyad in the hoodie at a home desk pointing at the laptop, with a mug and a plant; still, like the other work scenes (2026-12-06)
   - [x] Pure vector (a few KB), with still poses for reduced motion
   - [x] `Character` component and `CharacterArt` for use inside other SVGs
 - [x] Tried a 3D relief of the real photo on the hire card (depth and normals from Sapiens); Eyad preferred the cartoon, so the hire card shows the suit character
