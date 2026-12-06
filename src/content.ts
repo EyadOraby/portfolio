@@ -246,7 +246,7 @@ export const proApps: ProApp[] = [
 ];
 
 /** Apps delivered without public store screens. */
-export const alsoDelivered = ["Galasa", "Cairo Talents", "Views Real Estate"];
+export const alsoDelivered = ["Galsa", "Cairo Talents", "Views Real Estate"];
 
 /** Professional roles, newest first. */
 export const experience: Experience[] = [
@@ -606,11 +606,11 @@ export const hobbies: Pastime[] = [
     slug: "martial-arts",
     title: "Martial arts",
     status: "Active",
-    tagline: "Discipline, on the mat and off it.",
+    tagline: "Training for fitness and strength, never for a fight.",
     overview:
-      "Training is about showing up every day, drilling the basics until they are automatic and staying calm under pressure.",
+      "I train for fitness and strength, not for fighting. What keeps me coming back is the routine: showing up, drilling the basics until they are automatic and staying calm when it gets hard.",
     tiles: [
-      { label: "What I enjoy", value: "Technique and drilling" },
+      { label: "What I enjoy", value: "Fitness and strength" },
       { label: "It teaches me", value: "Discipline and focus" },
       { label: "Shows up in code as", value: "Consistent habits" },
     ],
@@ -655,7 +655,7 @@ export const hobbies: Pastime[] = [
     status: "Active",
     tagline: "New cities, new food, new ways of doing things.",
     overview:
-      "29 countries and territories so far, from Portugal to Thailand and from Finland to the Bahamas. Seeing how other places solve everyday problems, from transport to street food, is the best way I know to get fresh ideas.",
+      "29 countries and territories so far, almost all of them with my family growing up and a few with friends. From Portugal to Thailand and from Finland to the Bahamas, seeing how other places solve everyday problems, from transport to street food, is the best way I know to get fresh ideas.",
     tiles: [
       { label: "Countries and territories", value: "29" },
       { label: "Continents", value: "4" },
@@ -670,7 +670,7 @@ export const hobbies: Pastime[] = [
     status: "Active",
     tagline: "Mostly German: Golf R, Audi RS3, RS6 and Cupra.",
     overview:
-      "Mostly German cars: the Golf R, Audi's RS3 and RS6, and Cupra, with a soft spot for Ferrari and the Ford Mustang. Supercars and hypercars for the engineering, Fast & Furious and Need for Speed for the fun.",
+      "Mostly German cars: the Golf R, Audi's RS3 and RS6, and Cupra, with a soft spot for Ferrari and the Ford Mustang. What hooks me is the mechanics: working out what is wrong, how it gets fixed and what has to come apart. The hands-on work I leave to mechanics, a craft that takes real talent or years of hard work.",
     tiles: [
       { label: "Favourites", value: "Golf R, Audi RS3 and RS6, Cupra" },
       { label: "On screen", value: "Fast & Furious, Need for Speed" },
@@ -678,6 +678,7 @@ export const hobbies: Pastime[] = [
     ],
     notes: [
       "A good car and a good app want the same thing: whatever you touch answers straight away.",
+      "Diagnosing a car and debugging an app start the same way: find the cause before you touch anything.",
     ],
     accent: "#e5484d",
   },
@@ -685,9 +686,9 @@ export const hobbies: Pastime[] = [
     slug: "coins-and-banknotes",
     title: "Coins and banknotes",
     status: "Active",
-    tagline: "A small history lesson in every piece.",
+    tagline: "A family hobby, three generations in.",
     overview:
-      "A growing collection of coins and currency from different countries and eras. Each piece says something about where it came from and when.",
+      "A growing collection of coins and banknotes from different countries and eras. It started on its own, and only later did I find out that my father and grandfather had both collected too. Each piece says something about where it came from and when.",
     tiles: [
       { label: "What I enjoy", value: "Finding rare pieces" },
       { label: "It teaches me", value: "Attention to detail" },
