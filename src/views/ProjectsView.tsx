@@ -1,4 +1,5 @@
 import { t } from "../i18n";
+import { DeskScene } from "../components/DeskScene";
 import { useEffect, useState } from "react";
 import { Frame } from "../components/Frame";
 import { ArrowIcon } from "../components/Icons";
@@ -25,11 +26,14 @@ export function ProjectsView({ onBack, anchor }: { onBack: () => void; anchor: s
 
   return (
     <ViewShell title={t("Projects")} kicker={t("Freelance & portfolio")} accent="#ff8a65" onBack={onBack}>
+      <div className="projects-intro">
       <p className="lead">
         {t(
           "Client work, products and personal builds. Mostly Flutter apps, plus full-stack web products shipped to production. Each one is written up as a short case study.",
         )}
       </p>
+      <DeskScene label={t("Eyad at his desk at home")} />
+      </div>
       <div className="filters" role="group" aria-label="Filter projects">
         {FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className="filter">

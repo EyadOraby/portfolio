@@ -20,6 +20,7 @@ export const uiArabic: Record<string, string> = {
   // Home
   "See all my apps": "كل تطبيقاتي",
   "more apps": "تطبيقات أخرى",
+  "Eyad at his desk at home": "إياد على مكتبه في البيت",
   "Beyond the day job": "خارج العمل اليومي",
   Flagship: "المشروع الرئيسي",
   "Read the case study": "اقرأ دراسة الحالة",
