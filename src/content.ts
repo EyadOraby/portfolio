@@ -376,11 +376,12 @@ export const projects: Project[] = [
     approach:
       "A multi-tenant Next.js app on Supabase, built phone-first for coaches and members. Security lives in the database: row-level security on every table, admin permissions split by area, money records that are append-only, and SQL functions that make payments and sign-ups idempotent. Each academy sets its own name, colour, plans, branches and belt ladders.",
     outcome:
-      "Every role has its screens (owner, admins by area, coach, member, guardian) in English and Arabic, with four layers of automated tests in CI: database tests on a full local Supabase, an access matrix for every table and role, unit tests, and signed-in end-to-end tests on phone and desktop.",
+      "Every role has its screens (owner, admins by area, coach, member, guardian) in English and Arabic, with four layers of automated tests in CI: database tests on a full local Supabase, an access matrix for every table and role, unit tests, and signed-in end-to-end tests on phone and desktop. Ready to deploy, with a demo academy where visitors open any role in one tap and the data resets every night.",
     highlights: [
       "Several admins, each limited to members, timetable, attendance, gradings, payments or reports",
       "Invoices per billing period, overdue list and idempotent payments in cash, InstaPay or card",
       "Weekly timetable, one-tap attendance, belt promotions, and a family portal for parents",
+      "WhatsApp reminders and receipts from prefilled messages, and receipts members and parents keep in the app",
     ],
     stack: ["Next.js", "TypeScript", "Supabase", "Postgres", "Row-level security", "Playwright", "Vitest"],
     links: [],
