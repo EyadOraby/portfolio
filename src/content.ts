@@ -624,11 +624,11 @@ export const hobbies: Pastime[] = [
     slug: "basketball",
     title: "Basketball",
     status: "Active",
-    tagline: "Fast breaks and reading the court.",
+    tagline: "Played it growing up, still follow the big games.",
     overview:
-      "Pick-up games with friends. Basketball rewards quick decisions, good spacing and knowing when to pass instead of forcing the shot.",
+      "I played basketball growing up, and it stayed with me as a fan: I follow the professional game on TV. Basketball rewards quick decisions, good spacing and knowing when to pass instead of forcing the shot.",
     tiles: [
-      { label: "What I enjoy", value: "Pick-up games" },
+      { label: "What I enjoy", value: "The pro game on TV" },
       { label: "It teaches me", value: "Quick decisions" },
       { label: "Shows up in code as", value: "Team over hero ball" },
     ],
@@ -639,10 +639,11 @@ export const hobbies: Pastime[] = [
     slug: "football",
     title: "Football",
     status: "Active",
-    tagline: "Playing with friends, watching the big matches.",
-    overview: "Football is where I switch off: a match with friends during the week and the big games at the weekend.",
+    tagline: "Al Ahly and Barcelona, from the stands when I can.",
+    overview:
+      "I played football growing up, and now I mostly follow it: Al Ahly in Egypt and Barcelona in Spain. Nothing beats a match from the stands, which I have enjoyed at stadiums in Egypt and a few abroad.",
     tiles: [
-      { label: "What I enjoy", value: "Playing and watching" },
+      { label: "What I enjoy", value: "Matches at the stadium" },
       { label: "It teaches me", value: "Playing a role" },
       { label: "Shows up in code as", value: "Clear ownership" },
     ],
