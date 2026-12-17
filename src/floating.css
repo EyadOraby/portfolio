@@ -954,6 +954,10 @@ html[dir="rtl"] .pager svg {
   position: relative;
   padding-bottom: 12%;
 }
+/* A flagship with no phone screenshot shows the wide one alone. */
+.flagship-visual:not(:has(.flagship-tall)) {
+  padding-bottom: 0;
+}
 .flagship-wide {
   transform: perspective(1400px) rotateY(-8deg) rotateX(3deg);
   transform-origin: left center;
