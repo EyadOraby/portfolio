@@ -7,7 +7,6 @@ const views = [
   ["home-ar", "/?lang=ar"],
   ["work", "/#work"],
   ["projects", "/#projects"],
-  ["project-dojo-desk", "/#projects/dojo-desk"],
   ["project-makers-market", "/#projects/makers-market"],
   ["cv", "/#cv"],
   ["off-duty", "/#off-duty"],

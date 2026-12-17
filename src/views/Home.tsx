@@ -39,12 +39,7 @@ const allSkills = skills.flatMap((g) => g.items);
 const flagship = projects[0];
 const flagshipWide = flagship.shots.find((s) => s.device === "desktop");
 const flagshipTall = flagship.shots.find((s) => s.device === "phone");
-const flagshipProof = [
-  ["RLS", "Row-level security on every table"],
-  ["4", "Layers of automated tests in CI"],
-  ["5", "Roles, admins split by area"],
-  ["EN · AR", "Phone-first, right-to-left ready"],
-] as const;
+const flagshipProof = flagship.proof ?? [];
 
 export function Home({
   onPalette,
@@ -157,14 +152,18 @@ export function Home({
           </p>
           <h2 id="flagship-heading">{flagship.name}</h2>
           <p className="flagship-tagline">{flagship.tagline}</p>
-          <dl className="flagship-proof">
-            {flagshipProof.map(([value, label]) => (
-              <div key={label}>
-                <dt>{t(value)}</dt>
-                <dd>{t(label)}</dd>
-              </div>
-            ))}
-          </dl>
+          {flagshipProof.length > 0 && (
+            <dl className="flagship-proof">
+              {flagshipProof.map(([value, label]) => (
+                <div key={label}>
+                  <dt>
+                    <bdi>{t(value)}</bdi>
+                  </dt>
+                  <dd>{t(label)}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           <ul className="flagship-stack" aria-label={t("Stack")}>
             {flagship.stack.map((item) => (
               <li key={item}>{item}</li>

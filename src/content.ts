@@ -358,6 +358,8 @@ export type Project = {
   stack: string[];
   links: { label: string; href: string }[];
   shots: Shot[];
+  /** Headline numbers for the home page's flagship block (the first project): value, then label. */
+  proof?: readonly (readonly [string, string])[];
   accent: string;
 };
 
@@ -365,38 +367,6 @@ const desktop = (src: string, alt: string): Shot => ({ src: `/shots/${src}.webp`
 const phone = (src: string, alt: string): Shot => ({ src: `/shots/${src}.webp`, alt, device: "phone" });
 
 export const projects: Project[] = [
-  {
-    slug: "dojo-desk",
-    name: "Dojo Desk",
-    kind: "Web",
-    context: "SaaS product · white-label",
-    tagline: "Run a martial arts or sports academy: members, classes, attendance, belts and payments, with each academy's own brand.",
-    problem:
-      "Academies in Egypt run on notebooks, WhatsApp groups and spreadsheets: nobody knows who has paid, who stopped coming, or which belt a child is on, and every owner wants it in their own name.",
-    approach:
-      "A multi-tenant Next.js app on Supabase, built phone-first for coaches and members. Security lives in the database: row-level security on every table, admin permissions split by area, money records that are append-only, and SQL functions that make payments and sign-ups idempotent. Each academy sets its own name, colour, plans, branches and belt ladders.",
-    outcome:
-      "Every role has its screens (owner, admins by area, coach, member, guardian) in English and Arabic, with four layers of automated tests in CI: database tests on a full local Supabase, an access matrix for every table and role, unit tests, and signed-in end-to-end tests on phone and desktop. Ready to deploy, with a demo academy where visitors open any role in one tap and the data resets every night.",
-    highlights: [
-      "Several admins, each limited to members, timetable, attendance, gradings, payments or reports",
-      "Invoices per billing period, overdue list and idempotent payments in cash, InstaPay or card",
-      "Weekly timetable, one-tap attendance, belt promotions, and a family portal for parents",
-      "WhatsApp reminders and receipts from prefilled messages, and receipts members and parents keep in the app",
-    ],
-    stack: ["Next.js", "TypeScript", "Supabase", "Postgres", "Row-level security", "Playwright", "Vitest"],
-    links: [],
-    shots: [
-      desktop("dojo-overview", "Dojo Desk overview: members, money and attendance, revenue by month and members at risk"),
-      phone("dojo-coach-today", "Coach's Today on a phone: today's class with one-tap attendance"),
-      desktop("dojo-payments", "Payments: overdue invoices with days late and amounts owed"),
-      phone("dojo-family-home", "Family portal in Arabic: next classes, amount to pay and belts"),
-      desktop("dojo-members", "Members list with search, status filter, plan and age band"),
-      phone("dojo-family-progress", "A parent switches between children to see belt history and training"),
-      desktop("dojo-timetable", "Weekly timetable with coaches, levels and places per class"),
-      phone("dojo-attendance", "Attendance for a class: who is on the mat, and search to add more"),
-    ],
-    accent: "#b3202e",
-  },
   {
     slug: "rsvp-studio",
     name: "RSVP Studio",
@@ -406,9 +376,9 @@ export const projects: Project[] = [
     problem:
       "Hosts juggle spreadsheets, group chats and generic form tools to collect replies, meals and plus-ones, and the result rarely looks like their event.",
     approach:
-      "A Next.js App Router product on Postgres: a builder with ten templates and live preview, guest lists with private edit links, and server-side validation with zod shared by the form and the API.",
+      "A Next.js App Router product on Postgres: a builder with five event templates, twelve design presets and live preview, guest lists with private edit links, and server-side validation with zod shared by the form and the API.",
     outcome:
-      "Live on Vercel with Neon Postgres, 150+ tests in CI, rate limits and security headers, and deploys on every merge.",
+      "Live on Vercel with Neon Postgres, 160+ tests in CI, rate limits and security headers, and deploys on every merge.",
     highlights: [
       "Live-preview builder: templates, themes, hero layouts and section ordering",
       "Guest lists, personal invite links and edits without accounts",
@@ -424,6 +394,12 @@ export const projects: Project[] = [
       desktop("rsvp-dashboard", "Event dashboard with reply counts and recent responses"),
       desktop("rsvp-guest-list", "Guest list with invite status and personal links"),
       desktop("rsvp-landing", "RSVP Studio landing page"),
+    ],
+    proof: [
+      ["160+", "Automated tests in CI"],
+      ["12", "Design presets with live preview"],
+      ["5", "Event templates, weddings to corporate"],
+      ["Live", "On Vercel, deployed on every merge"],
     ],
     accent: "#d08a9a",
   },
