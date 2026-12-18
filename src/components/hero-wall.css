@@ -320,7 +320,15 @@
 }
 
 /* Narrower screens: words first, the phone under them, the wall behind both. */
-@media (max-width: 1099px) {
+/* Small laptops and tablets held sideways keep the two columns, with a smaller phone. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .hw-stage {
+    transform: scale(0.72);
+    margin-block: calc(-810px * 0.14);
+  }
+}
+
+@media (max-width: 899px) {
   .hw {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 40px;
@@ -334,7 +342,7 @@
 
   .hw-fade,
   [dir="rtl"] .hw-fade {
-    background: linear-gradient(180deg, var(--bg) 0%, rgba(8, 9, 13, 0.92) 45%, rgba(8, 9, 13, 0.45) 72%, var(--bg) 100%);
+    background: linear-gradient(180deg, var(--bg) 0%, rgba(8, 9, 13, 0.95) 56%, rgba(8, 9, 13, 0.5) 78%, var(--bg) 100%);
   }
 
   .hw-stage {

@@ -411,11 +411,13 @@ button.widget:hover {
   border-radius: 22px;
   box-shadow: 0 40px 70px -34px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
   --o: calc(var(--i) - (var(--n) - 1) / 2);
-  transform: translate(-50%, -50%) translateX(calc(var(--o) * 34%)) rotate(calc(var(--o) * 4deg));
-  transition: transform 0.7s var(--ease);
+  transform: translate(-50%, -50%) translateX(calc(var(--o) * 34% * var(--fan, 1))) rotate(calc(var(--o) * 4deg * var(--fan, 1)));
+  transition: transform 0.25s linear;
 }
 
 .deck:hover img {
+  transition-duration: 0.7s;
+  transition-timing-function: var(--ease);
   transform: translate(-50%, -50%) translateX(calc(var(--o) * 46%)) rotate(calc(var(--o) * 6deg)) translateY(-6px);
 }
 

@@ -64,6 +64,32 @@ export function HandWallHero({ onPalette }: { onPalette: () => void }) {
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
+  // Touch screens have no pointer to follow, so the phone tilts as the page scrolls.
+  useEffect(() => {
+    if (reduced || !window.matchMedia("(hover: none)").matches) return;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const p = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.9)));
+      setTilt({
+        ty: Math.round((-12 + p * 26) * 2) / 2,
+        tx: Math.round((4 + p * 10) * 2) / 2,
+        wx: Math.round((18 - p * 6) * 2) / 2,
+        wy: Math.round((-22 + p * 10) * 2) / 2,
+        glare: Math.round(50 + p * 45),
+      });
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener("scroll", queue, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", queue);
+    };
+  }, [reduced]);
+
   const onMove = (e: ReactPointerEvent<HTMLElement>) => {
     if (reduced || e.pointerType === "touch") return;
     const r = e.currentTarget.getBoundingClientRect();
