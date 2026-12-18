@@ -1,0 +1,278 @@
+/* Scroll-driven exploded phone (LayersStage). */
+.layers {
+  position: relative;
+  height: 340vh;
+  margin: 24px 0 40px;
+}
+
+.layers-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: 0 clamp(16px, 5vw, 96px);
+  background-image:
+    linear-gradient(rgba(142, 162, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(142, 162, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.layers-copy {
+  position: relative;
+  height: 100%;
+}
+
+.layers-phase {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  translate: 0 -50%;
+  transition: opacity 200ms linear, transform 200ms linear;
+}
+
+.layers-eyebrow {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.layers-phase h2 {
+  margin: 16px 0 0;
+  font-size: clamp(32px, 4.4vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.layers-lead {
+  margin: 18px 0 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.layers-legend {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.layers-legend li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  color: var(--muted);
+  transition: background-color 300ms, color 300ms;
+}
+
+.layers-legend li span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+}
+
+.layers-legend li.is-active {
+  background: rgba(142, 162, 255, 0.12);
+  color: var(--text);
+}
+
+.layers-legend li.is-active span {
+  color: var(--accent);
+}
+
+.layers-note {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.layers-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.layers-stage {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1800px;
+}
+
+.layers-phone {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 160ms linear;
+}
+
+.layers-edge,
+.layers-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 42px;
+}
+
+.layers-body {
+  padding: 10px;
+  background: #0e1016;
+  box-shadow: inset 0 0 0 2px #59606e, inset 0 0 0 4px #12141a;
+}
+
+.layers-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  background-repeat: no-repeat;
+  transition: opacity 160ms linear;
+}
+
+.layers-slice {
+  position: absolute;
+  left: 10px;
+  width: 260px;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  transition: transform 160ms linear, box-shadow 300ms;
+}
+
+.layers-tag {
+  position: absolute;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  background: #b7c1d6;
+  color: #04121a;
+  font: 600 12px/24px Inter, system-ui, sans-serif;
+  transition: transform 160ms linear, opacity 300ms, background-color 300ms;
+}
+
+.layers-tag.is-active {
+  background: var(--accent);
+}
+
+.layers-caption {
+  display: none;
+}
+
+.layers-progress {
+  position: absolute;
+  inset-inline-start: clamp(16px, 5vw, 96px);
+  bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.layers-progress > span {
+  width: 180px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(142, 162, 255, 0.15);
+  overflow: hidden;
+}
+
+.layers-progress > span > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* Phones: words on top, the phone below them, and the active layer named under it. */
+@media (max-width: 899px) {
+  .layers {
+    height: 300vh;
+  }
+
+  .layers-sticky {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 44%) minmax(0, 1fr);
+    gap: 0;
+    padding-top: 72px;
+  }
+
+  .layers-phase {
+    top: auto;
+    bottom: 8px;
+    translate: none;
+  }
+
+  .layers-phase h2 {
+    font-size: clamp(26px, 7.4vw, 34px);
+  }
+
+  .layers-lead {
+    font-size: 16px;
+  }
+
+  .layers-legend,
+  .layers-note {
+    display: none;
+  }
+
+  .layers-tag {
+    display: none;
+  }
+
+  .layers-caption {
+    display: block;
+    min-height: 1.5em;
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--accent);
+    text-align: center;
+  }
+
+  .layers-progress {
+    display: none;
+  }
+}
+
+/* No scroll animation: the phone stays apart and every line of text is shown. */
+.layers.is-still {
+  height: auto;
+}
+
+.layers.is-still .layers-sticky {
+  position: static;
+  height: auto;
+  padding-block: 64px;
+}
+
+.layers.is-still .layers-copy {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.layers.is-still .layers-phase {
+  position: static;
+  translate: none;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+.layers.is-still .layers-stage {
+  min-height: 640px;
+}
+
+.layers.is-still .layers-progress {
+  display: none;
+}

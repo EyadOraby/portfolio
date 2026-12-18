@@ -16,6 +16,7 @@ import { Frame } from "../components/Frame";
 import { Playground } from "../components/Playground";
 import { LangToggle } from "../components/LangToggle";
 import { ProShowcase } from "../components/ProShowcase";
+import { LayersStage } from "../components/LayersStage";
 import { ShotCycler } from "../components/ShotCycler";
 import { spotlight, useReveal } from "../components/hooks";
 import {
@@ -136,6 +137,8 @@ export function Home({
           </div>
         </section>
       </div>
+
+      <LayersStage />
 
       <ProShowcase />
 
