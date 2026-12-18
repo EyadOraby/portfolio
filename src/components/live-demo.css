@@ -141,11 +141,21 @@
 }
 
 .demo-stage {
+  --lid: 1;
+  --slide: 1;
+  --side: 1;
   position: relative;
   padding-bottom: 8%;
+  perspective: 1600px;
+}
+
+[dir="rtl"] .demo-stage {
+  --side: -1;
 }
 
 .demo-laptop {
+  transform-origin: 50% 100%;
+  transform: rotateX(calc((1 - var(--lid)) * -84deg));
   width: 92%;
   padding: 1.8%;
   border-radius: 22px 22px 0 0;
@@ -197,6 +207,9 @@
 }
 
 .demo-phone {
+  transform: translateX(calc((1 - var(--slide)) * var(--side) * var(--slide-x, 180px)))
+    rotateY(calc((1 - var(--slide)) * var(--side) * -45deg));
+  opacity: var(--slide);
   position: absolute;
   inset-inline-end: 0;
   bottom: 0;
@@ -307,6 +320,7 @@
     border-radius: 14px 14px 0 0;
   }
   .demo-phone {
+    --slide-x: 60px;
     width: 28%;
   }
 }

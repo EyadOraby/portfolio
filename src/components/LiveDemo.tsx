@@ -62,6 +62,7 @@ export function LiveDemo() {
   const [inView, setInView] = useState(false);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const section = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const playing = auto && inView;
@@ -75,6 +76,37 @@ export function LiveDemo() {
     });
     io.observe(el);
     return () => io.disconnect();
+  }, []);
+
+  // The lid opens and the phone slides in as the stage scrolls into view.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const clamp = (v: number) => Math.max(0, Math.min(1, v));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.style.setProperty("--lid", "1");
+      el.style.setProperty("--slide", "1");
+      return;
+    }
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const p = clamp((vh - el.getBoundingClientRect().top) / (vh * 0.75));
+      el.style.setProperty("--lid", clamp((p - 0.1) / 0.6).toFixed(3));
+      el.style.setProperty("--slide", clamp((p - 0.3) / 0.6).toFixed(3));
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
   }, []);
 
   useEffect(() => {
@@ -164,7 +196,7 @@ export function LiveDemo() {
       </div>
 
       <div className="demo-body">
-        <div className="demo-stage">
+        <div className="demo-stage" ref={stage}>
           <div className="demo-laptop">
             <div className="demo-screen">
               {TABS.map((x, i) => (
