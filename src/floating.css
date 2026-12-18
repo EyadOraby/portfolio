@@ -1021,3 +1021,26 @@ html[dir="rtl"] .pager svg {
     transition: none;
   }
 }
+
+/* Sends the visitor to the layers stage with this app picked. */
+.take-apart {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px dashed currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  opacity: 0.85;
+  cursor: pointer;
+  transition: opacity 200ms, transform 200ms var(--ease);
+}
+
+.take-apart:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { t } from "../i18n";
 import { ArrowIcon } from "./Icons";
+import { openLayers } from "./LayersStage";
 import { alsoDelivered, proApps, type ProApp } from "../content";
 
 export const featuredApps = proApps.filter((a) => a.featured);
@@ -213,8 +214,18 @@ function TrackCard({ app }: { app: ProApp }) {
 }
 
 function StoreLinks({ app }: { app: ProApp }) {
+  const apart = (
+    <button type="button" className="take-apart" onClick={() => openLayers(app.slug)}>
+      {t("Take it apart")}
+    </button>
+  );
   if (app.status === "Retired")
-    return <p className="store-off">{t("Removed from the App Store")}</p>;
+    return (
+      <div className="store-links">
+        <p className="store-off">{t("Removed from the App Store")}</p>
+        {apart}
+      </div>
+    );
   return (
     <div className="store-links">
       {app.links.map((l) => (
@@ -222,6 +233,7 @@ function StoreLinks({ app }: { app: ProApp }) {
           {l.label} <ArrowIcon />
         </a>
       ))}
+      {apart}
     </div>
   );
 }
