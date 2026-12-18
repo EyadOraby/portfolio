@@ -98,8 +98,8 @@ export function LayersStage() {
       <div className="layers-sticky">
         <div className="layers-copy">
           <div className="layers-phase" style={phase(0)}>
-            <p className="layers-eyebrow">{t("Flutter engineer · Apes Solutions")}</p>
-            <h2 id="layers-title">{t("I build mobile apps that make it to the stores, and stay there.")}</h2>
+            <p className="layers-eyebrow">{t("Under the hood")}</p>
+            <h2 id="layers-title">{t("What goes into an app that ships?")}</h2>
             <p className="layers-lead">{t("Scroll, and one of them comes apart.")}</p>
           </div>
           <div className="layers-phase" style={phase(1)}>

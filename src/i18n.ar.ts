@@ -246,4 +246,18 @@ export const uiArabic: Record<string, string> = {
   "Scroll to take it apart": "مرّر لتفكيكه",
   "Layer by layer": "طبقة بعد طبقة",
   "Back together": "عاد كما كان",
+  // Home hero (hand over the wall)
+  "Under the hood": "من الداخل",
+  "What goes into an app that ships?": "ماذا يدخل في تطبيق يصل إلى المتجر؟",
+  "apps on the stores": "تطبيقًا على المتاجر",
+  "On the phone now": "على الهاتف الآن",
+  "Choose the app on the phone": "اختر التطبيق الظاهر على الهاتف",
+  "Pause": "إيقاف مؤقت",
+  "Play": "تشغيل",
+  "A hand holding a phone showing": "يد تمسك هاتفًا يعرض",
+  "AISU: steel prices, statistics and industry news, in Arabic and English.": "AISU: أسعار الصلب والإحصاءات وأخبار الصناعة، بالعربية والإنجليزية.",
+  "RSVP Studio: invitation pages with replies, meals and a dashboard.": "RSVP Studio: صفحات دعوة مع الردود والوجبات ولوحة تحكم.",
+  "The Maker's Market: Egyptian crafts, every piece naming its workshop.": "The Maker's Market: حِرف مصرية، وكل قطعة تحمل اسم ورشتها.",
+  "Tabkha: customers, restaurant kitchens and admins in one food app.": "Tabkha: العملاء ومطابخ المطاعم والمشرفون في تطبيق طعام واحد.",
+  "SANAD: public services for people with disabilities, with a staff portal.": "SANAD: خدمات عامة لذوي الإعاقة، مع بوابة للموظفين.",
 };

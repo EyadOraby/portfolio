@@ -1,7 +1,6 @@
 import { t } from "../i18n";
 import { useState } from "react";
 import { Character } from "../components/Character";
-import { HeroScene } from "../components/HeroScene";
 import { Counter } from "../components/Counter";
 import { HoldClock } from "../components/HoldClock";
 import {
@@ -10,19 +9,17 @@ import {
   GithubIcon,
   LayersIcon,
   MailIcon,
-  SearchIcon,
 } from "../components/Icons";
 import { Frame } from "../components/Frame";
 import { Playground } from "../components/Playground";
-import { LangToggle } from "../components/LangToggle";
 import { ProShowcase } from "../components/ProShowcase";
 import { LayersStage } from "../components/LayersStage";
+import { HandWallHero } from "../components/HandWallHero";
 import { ShotCycler } from "../components/ShotCycler";
 import { spotlight, useReveal } from "../components/hooks";
 import {
   experience,
   metrics,
-  proApps,
   profile,
   projects,
   skills,
@@ -51,92 +48,10 @@ export function Home({
 }) {
   useReveal();
   const [paused, setPaused] = useState(false);
-  const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (
     <main className="home">
-      <div className="hero">
-        <section
-          className="widget widget-intro hero-intro"
-          onPointerMove={spotlight}
-          aria-labelledby="name"
-        >
-          <HeroScene />
-          <div className="intro-top">
-            <span className="monogram monogram-me" aria-hidden="true">
-              <Character outfit="suit" pose="wave" viewBox="40 18 150 150" />
-            </span>
-            <span className="intro-pills">
-              <span className="pill pill-hire">
-                <span className="hire-dot" aria-hidden="true" />
-                {t("Open to work")}
-              </span>
-              <LangToggle />
-              <button type="button" className="kbd-hint" onClick={onPalette}>
-                <SearchIcon /> <kbd>{isMac ? "⌘" : "Ctrl"}</kbd>
-                <kbd>K</kbd>
-              </button>
-            </span>
-          </div>
-          <h1 id="name">{profile.name}</h1>
-          <p className="role">
-            {profile.role}
-            {profile.location && (
-              <span className="location"> · {profile.location}</span>
-            )}
-          </p>
-          <p className="tagline">{profile.tagline}</p>
-          <div className="intro-dock" aria-label="Shipped apps">
-            {proApps.slice(0, 9).map((app, i) => (
-              <a
-                key={app.slug}
-                href={`#work/${app.slug}`}
-                title={app.name}
-                className="dock-icon"
-                style={{ "--delay": `${i * -0.8}s` } as React.CSSProperties}
-              >
-                <img
-                  src={`/pro/${app.slug}-icon.webp`}
-                  alt={app.name}
-                  width={44}
-                  height={44}
-                />
-              </a>
-            ))}
-            <a
-              href="#work"
-              className="intro-dock-more"
-              aria-label={`${proApps.length - 9} ${t("more apps")}`}
-            >
-              +{proApps.length - 9}
-            </a>
-          </div>
-          <div className="intro-actions">
-            <a className="button" href="#work">
-              {t("See all my apps")} <ArrowIcon />
-            </a>
-            <a className="button button-ghost" href="#cv">
-              {t("CV")}
-            </a>
-            <a
-              className="button button-ghost"
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <GithubIcon /> {t("GitHub")}
-            </a>
-            {profile.email && (
-              <a
-                className="button button-ghost"
-                href={`mailto:${profile.email}`}
-              >
-                <MailIcon /> {t("Email")}
-              </a>
-            )}
-          </div>
-        </section>
-      </div>
+      <HandWallHero onPalette={onPalette} />
 
       <LayersStage />
 
