@@ -16,6 +16,7 @@ import { ProShowcase } from "../components/ProShowcase";
 import { LayersStage } from "../components/LayersStage";
 import { HandWallHero } from "../components/HandWallHero";
 import { AppShelf } from "../components/AppShelf";
+import { LiveDemo } from "../components/LiveDemo";
 import { ShotCycler } from "../components/ShotCycler";
 import { spotlight, useReveal } from "../components/hooks";
 import {
@@ -57,6 +58,8 @@ export function Home({
       <LayersStage />
 
       <AppShelf />
+
+      <LiveDemo />
 
       <ProShowcase />
 
