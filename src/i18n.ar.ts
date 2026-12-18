@@ -307,4 +307,5 @@ export const uiArabic: Record<string, string> = {
   "A multi-event RSVP builder live on Vercel, Collector for coins and banknotes read by Claude, and Flutter apps with web demos you can open right now.":
     "منشئ صفحات RSVP لعدة مناسبات يعمل على Vercel، وCollector للعملات المعدنية والورقية يقرؤها Claude، وتطبيقات Flutter بعروض ويب يمكنك فتحها الآن.",
   "Personal · open source": "شخصي · مفتوح المصدر",
+  "Where I built them": "أين بنيتها",
 };

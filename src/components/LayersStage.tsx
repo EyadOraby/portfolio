@@ -123,7 +123,7 @@ export function LayersStage() {
             <p className="layers-lead">{t("Spark is rated 4.8 on the App Store.")}</p>
             <div className="layers-actions">
               <a className="button" href="#work">
-                {t("See all my apps")}
+                {t("Where I built them")}
               </a>
               <a className="button button-ghost" href="#cv">
                 {t("CV")}
