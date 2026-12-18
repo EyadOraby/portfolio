@@ -404,6 +404,36 @@ export const projects: Project[] = [
     accent: "#d08a9a",
   },
   {
+    slug: "collector",
+    name: "Collector",
+    kind: "Mobile",
+    context: "Personal · open source",
+    tagline: "Scan a coin or banknote, let Claude read it, and keep a note on every piece.",
+    problem:
+      "A family collection of coins and banknotes from many countries and eras, three generations in, lived in boxes and memory: what each piece is, where it came from and why it matters.",
+    approach:
+      "A Flutter app for Android and the web. Claude reads the country, denomination and year from a photo, the Numista catalogue fills in issuer, composition and references, and the year field is parsed into eras (Hijri years included). API keys stay on the device and go only to their own APIs, so there is no server.",
+    outcome:
+      "Search, sort and filter by era, a world map of countries, a private backup, and a public export that feeds the gallery on this site with only the fields I choose. Notes and keys are never public.",
+    highlights: [
+      "Photo to country, denomination and year with Claude",
+      "Numista catalogue details, with picture credits",
+      "Private backup and a public gallery export",
+    ],
+    stack: ["Flutter", "Claude API", "Numista API", "Android", "Web"],
+    links: [
+      { label: "Open the app", href: "https://eyadoraby.github.io/collector/" },
+      { label: "Android app", href: "https://github.com/EyadOraby/collector/releases/tag/android" },
+      { label: "Code", href: "https://github.com/EyadOraby/collector" },
+    ],
+    shots: [
+      phone("collector-home", "Collector's home screen, ready to scan the first piece"),
+      phone("collector-settings", "Settings: Claude and Numista keys kept on the device, and what the public gallery shows"),
+      phone("collector-map", "Countries map that fills in as pieces are added"),
+    ],
+    accent: "#c9a24b",
+  },
+  {
     slug: "makers-market",
     name: "The Maker's Market",
     kind: "Mobile",

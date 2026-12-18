@@ -61,8 +61,6 @@ export function Home({
 
       <LiveDemo />
 
-      <ProShowcase />
-
       <section
         className="flagship"
         aria-labelledby="flagship-heading"
@@ -122,7 +120,7 @@ export function Home({
         </h2>
         <p className="muted">
           {t(
-            "A multi-event RSVP builder live on Vercel, plus Flutter apps with web demos you can open right now.",
+            "A multi-event RSVP builder live on Vercel, Collector for coins and banknotes read by Claude, and Flutter apps with web demos you can open right now.",
           )}
         </p>
         <div className="insight-links">
@@ -141,6 +139,9 @@ export function Home({
           </a>
         </div>
       </aside>
+
+      <ProShowcase />
+
 
       <h2 className="home-more" data-reveal="up">
         {t("More about me")}
