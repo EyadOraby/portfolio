@@ -1,126 +1,382 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { t } from "../i18n";
-import { proApps } from "../content";
+import { proApps, projects } from "../content";
 import "./layers.css";
 
 /**
- * A scroll-driven stage: as the visitor scrolls, the AISU app's home screen comes apart into the
- * layers it is built from (app bar, stories, news feed, banners, tab bar), then goes back
- * together. Uses the real App Store screenshot, cropped to the phone's screen.
+ * A scroll-driven stage: as the visitor scrolls, a phone walks through several apps. Each one
+ * comes apart into the layers its screen is built from, goes back together, and flips to the
+ * next. At the end, a picker takes any of the apps apart. Screens are the real store images,
+ * cropped to the phone's screen, or the open-source apps' own screenshots.
  */
 
-const SHOT = "/pro/aisu-1.webp";
-// The store image is 438 × 952 with the phone's screen at x 47–391, y 140–905.
-const IMG = { w: 438, h: 952, x: 47, y: 140, sw: 344, sh: 765 };
-const SCREEN_W = 260;
-const S = SCREEN_W / IMG.sw;
-const SCREEN_H = Math.round(IMG.sh * S);
-const BG = {
-  size: `${Math.round(IMG.w * S)}px ${Math.round(IMG.h * S)}px`,
-  x: -Math.round(IMG.x * S),
-  y: -Math.round(IMG.y * S),
+type Crop = readonly [number, number, number, number];
+type Shot = { src: string; w: number; h: number; crop: Crop };
+type Layer = { label?: string; a: number; b: number };
+
+const own = (name: string): Shot => ({ src: `/shots/${name}-390.webp`, w: 390, h: 844, crop: [0, 0, 1, 1] });
+const store = (file: string, w: number, h: number, crop: Crop): Shot => ({ src: `/pro/${file}.webp`, w, h, crop });
+
+/** One screen per app, with where the phone's screen sits in the store image (fractions). */
+const SHOTS: Record<string, Shot> = {
+  "rsvp-studio": own("rsvp-mobile"),
+  collector: own("collector-home"),
+  "makers-market": own("mm-home"),
+  tabkha: own("tabkha-home"),
+  sanad: own("sanad-home"),
+  aisu: store("aisu-1", 438, 952, [0.1073, 0.1471, 0.8927, 0.9506]),
+  "spark-entertainment": store("spark-entertainment-3", 420, 910, [0.165, 0.25, 0.845, 0.937]),
+  "arab-steel-summit": store("arab-steel-summit-2", 436, 952, [0.158, 0.258, 0.837, 0.917]),
+  "egypt-international-boat-show": store("egypt-international-boat-show-2", 420, 909, [0.175, 0.26, 0.834, 0.93]),
+  inspkt: store("inspkt-3", 420, 909, [0.106, 0.3, 0.894, 1]),
+  hpadel: store("hpadel-1", 420, 747, [0.144, 0.249, 0.852, 1]),
+  "spark-merchant": store("spark-merchant-2", 420, 910, [0.144, 0.257, 0.845, 1]),
+  riseup: store("riseup-2", 420, 747, [0.153, 0.243, 0.915, 1]),
+  "padbol-egypt": store("padbol-egypt-2", 420, 910, [0.161, 0.27, 0.839, 0.915]),
+  tamreena: store("tamreena-1", 420, 747, [0.269, 0.272, 0.731, 0.84]),
+  footfit: store("footfit-2", 420, 909, [0.161, 0.262, 0.839, 0.915]),
+  "bullsports-club": store("bullsports-club-2", 420, 909, [0.166, 0.268, 0.834, 0.936]),
+  "smash-padel": store("smash-padel-1", 420, 747, [0.208, 0.298, 0.788, 0.877]),
+  eventbeez: store("eventbeez-1", 420, 747, [0.087, 0.294, 0.917, 1]),
+  "status-strong": store("status-strong-2", 442, 790, [0.252, 0.327, 0.752, 0.944]),
 };
 
-const LAYERS = [
-  { label: "App bar: notifications, profile, settings", a: 0, b: 0.11, z: 150 },
-  { label: "Featured stories carousel", a: 0.11, b: 0.37, z: 105 },
-  { label: "News feed, right to left in Arabic", a: 0.37, b: 0.73, z: 65 },
-  { label: "Partner banners", a: 0.73, b: 0.85, z: 35 },
-  { label: "Tab bar: five sections", a: 0.85, b: 1, z: 190 },
+/** Apps the scroll walks through, with the layers each screen is built from. */
+const FEATURED: { slug: string; eyebrow: string; title: string; note: string; layers: Layer[] }[] = [
+  {
+    slug: "aisu",
+    eyebrow: "AISU · Arab Iron and Steel Union",
+    title: "Every screen, built in layers.",
+    note: "Flutter · Arabic right to left and English · interactive price charts",
+    layers: [
+      { label: "App bar: notifications, profile, settings", a: 0, b: 0.11 },
+      { label: "Featured stories carousel", a: 0.11, b: 0.37 },
+      { label: "News feed, right to left in Arabic", a: 0.37, b: 0.73 },
+      { label: "Partner banners", a: 0.73, b: 0.85 },
+      { label: "Tab bar: five sections", a: 0.85, b: 1 },
+    ],
+  },
+  {
+    slug: "hpadel",
+    eyebrow: "HPadel · padel court booking",
+    title: "Booking a court, layer by layer.",
+    note: "Flutter · court booking, a calendar and a news feed",
+    layers: [
+      { label: "Greeting and notifications", a: 0, b: 0.14 },
+      { label: "Discover banner", a: 0.14, b: 0.36 },
+      { label: "Book a court and tournaments", a: 0.36, b: 0.53 },
+      { label: "Matches and the academy", a: 0.53, b: 0.69 },
+      { label: "Top locations", a: 0.69, b: 1 },
+    ],
+  },
+  {
+    slug: "makers-market",
+    eyebrow: "The Maker's Market · open source",
+    title: "A shop where every piece names its maker.",
+    note: "Flutter · BLoC · English and Arabic · works offline",
+    layers: [
+      { label: "Header and product search", a: 0, b: 0.2 },
+      { label: "Meet the makers banner", a: 0.2, b: 0.43 },
+      { label: "Craft filters", a: 0.43, b: 0.5 },
+      { label: "Popular pieces, priced in pounds", a: 0.5, b: 0.92 },
+      { label: "Tab bar: shop, wishlist, cart, orders", a: 0.92, b: 1 },
+    ],
+  },
+  {
+    slug: "tabkha",
+    eyebrow: "Tabkha · open source",
+    title: "One food app for customers, kitchens and admins.",
+    note: "Flutter · Riverpod · Hive · Firebase Auth",
+    layers: [
+      { label: "Greeting and search", a: 0, b: 0.27 },
+      { label: "Live order tracker", a: 0.27, b: 0.37 },
+      { label: "Cuisine filters", a: 0.37, b: 0.44 },
+      { label: "Top rated near you", a: 0.44, b: 0.92 },
+      { label: "Tab bar: order, recipes, orders, account", a: 0.92, b: 1 },
+    ],
+  },
 ];
 
+const GENERIC: Layer[] = [
+  { a: 0, b: 0.12 },
+  { a: 0.12, b: 0.36 },
+  { a: 0.36, b: 0.64 },
+  { a: 0.64, b: 0.88 },
+  { a: 0.88, b: 1 },
+];
+const Z = [150, 105, 65, 35, 190];
+
+/** Everything the picker offers: the open-source products first, then the store apps. */
+const PICKS = [
+  ...["rsvp-studio", "collector", "makers-market", "tabkha", "sanad"].flatMap((slug) => {
+    const p = projects.find((x) => x.slug === slug);
+    return p ? [{ slug, name: p.name, dot: p.accent }] : [];
+  }),
+  ...proApps.filter((a) => SHOTS[a.slug]).map((a) => ({ slug: a.slug, name: a.name, dot: a.colors.accent })),
+];
+
+const SCREEN_W = 260;
+const INTRO = 0.06;
+const OUTRO = 0.2;
+const SEGS = FEATURED.length;
+
+const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const smooth = (a: number, b: number, x: number) => {
-  const k = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  const k = clamp((x - a) / (b - a));
   return k * k * (3 - 2 * k);
 };
 
-function useStage() {
+/** Opens the stage's picker on one app: used by the "Take it apart" buttons further down. */
+export function openLayers(slug: string) {
+  window.dispatchEvent(new CustomEvent("layers:open", { detail: slug }));
+}
+
+function geometry(slug: string) {
+  const s = SHOTS[slug] ?? SHOTS.aisu;
+  const [x0, y0, x1, y1] = s.crop;
+  const S = SCREEN_W / ((x1 - x0) * s.w);
+  const SH = Math.round((y1 - y0) * s.h * S);
+  return {
+    src: s.src,
+    SH,
+    size: `${Math.round(s.w * S)}px ${Math.round(s.h * S)}px`,
+    x: -Math.round(x0 * s.w * S),
+    y: -Math.round(y0 * s.h * S),
+  };
+}
+
+export function LayersStage() {
   const ref = useRef<HTMLElement>(null);
-  const [p, setP] = useState(0);
-  const [fit, setFit] = useState(1);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const target = useRef(0);
+  const shown = useRef(0);
+  const raf = useRef(0);
+  const [, setTick] = useState(0);
+  const [box, setBox] = useState({ w: 600, h: 700 });
   const [reduced, setReduced] = useState(false);
+  const [pick, setPick] = useState({ slug: "rsvp-studio", prev: "rsvp-studio", at: -1e9 });
+  const [hover, setHover] = useState(-1);
+
+  const pickAt = useRef(-1e9);
+
+  // The phone follows the scroll with a little easing, and keeps animating through a pick.
+  const kick = useCallback(() => {
+    if (raf.current) return;
+    const loop = () => {
+      raf.current = 0;
+      const d = target.current - shown.current;
+      shown.current = Math.abs(d) < 0.0004 ? target.current : shown.current + d * 0.18;
+      setTick((n) => n + 1);
+      if (shown.current !== target.current || performance.now() - pickAt.current < 1200) {
+        raf.current = requestAnimationFrame(loop);
+      }
+    };
+    raf.current = requestAnimationFrame(loop);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onMq = () => setReduced(mq.matches);
     onMq();
     mq.addEventListener?.("change", onMq);
-
-    let frame = 0;
     const measure = () => {
-      frame = 0;
       const el = ref.current;
       if (!el) return;
       const r = el.getBoundingClientRect();
       const range = r.height - window.innerHeight;
-      const next = range > 0 ? Math.max(0, Math.min(1, -r.top / range)) : 0;
-      setP(Math.round(next * 400) / 400);
-      const phone = window.innerWidth < 900;
-      setFit(Math.min(1, (window.innerHeight * (phone ? 0.5 : 0.82)) / 640, phone ? (window.innerWidth - 40) / 380 : 1));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
+      target.current = range > 0 ? clamp(-r.top / range) : 0;
+      kick();
     };
     measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    shown.current = target.current;
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    const ro = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      setBox({ w: width, h: height });
+    });
+    if (stageRef.current) ro.observe(stageRef.current);
     return () => {
       mq.removeEventListener?.("change", onMq);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+      ro.disconnect();
+      cancelAnimationFrame(raf.current);
+      raf.current = 0;
     };
-  }, []);
+  }, [kick]);
 
-  return { ref, p, fit, reduced };
-}
+  const choose = useCallback(
+    (slug: string) => {
+      setPick((p) => {
+        if (p.slug === slug) return p;
+        pickAt.current = performance.now();
+        return { slug, prev: p.slug, at: pickAt.current };
+      });
+      setHover(-1);
+      kick();
+    },
+    [kick],
+  );
 
-export function LayersStage() {
-  const { ref, p, fit, reduced } = useStage();
+  // "Take it apart" elsewhere on the page: pick the app and scroll to the picker.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const slug = (e as CustomEvent<string>).detail;
+      if (!SHOTS[slug]) return;
+      choose(slug);
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const range = r.height - window.innerHeight;
+      const top = window.scrollY + r.top + (reduced ? 0 : range * (1 - OUTRO * 0.25));
+      window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+    };
+    window.addEventListener("layers:open", onOpen);
+    return () => window.removeEventListener("layers:open", onOpen);
+  }, [choose, reduced]);
 
-  // e: how far apart the layers are (0 together, 1 fully apart).
-  const e = reduced ? 0.75 : smooth(0.1, 0.38, p) * (1 - smooth(0.72, 0.92, p));
-  const phases = [1 - smooth(0.1, 0.2, p), smooth(0.2, 0.3, p) * (1 - smooth(0.72, 0.8, p)), smooth(0.78, 0.86, p)];
-  const active = !reduced && p >= 0.3 && p < 0.72 ? Math.min(4, Math.floor((p - 0.3) / 0.084)) : -1;
+  const p = reduced ? 1 : shown.current;
+  const now = performance.now();
+  const narrow = box.w < 520;
+
+  // Where the scroll is: intro, one of the featured apps, or the picker.
+  const span = 1 - INTRO - OUTRO;
+  const segF = clamp((p - INTRO) / span) * SEGS;
+  const idx = Math.min(SEGS - 1, Math.floor(segF));
+  const s = segF - idx;
+  const inOutro = p >= 1 - OUTRO;
+  const arrive = clamp((p - (1 - OUTRO)) / (OUTRO * 0.6));
+
+  let slug: string;
+  let layers: Layer[];
+  let e: number;
+  let flip = 0;
+  let active = -1;
+
+  if (!inOutro) {
+    const f = FEATURED[idx];
+    slug = f.slug;
+    layers = f.layers;
+    e = p < INTRO ? 0 : smooth(0.12, 0.36, s) * (1 - smooth(0.7, 0.88, s));
+    if (s > 0.9) flip = smooth(0.9, 1, s) * 90;
+    else if (idx > 0 && s < 0.1) flip = -90 * (1 - smooth(0, 0.1, s));
+    if (s >= 0.36 && s < 0.7) active = Math.min(4, Math.floor((s - 0.36) / 0.068));
+  } else {
+    const since = (now - pick.at) / 1000;
+    const settle = reduced ? 0.8 : 0.9 * smooth(0.15, 1, arrive);
+    flip = reduced ? 0 : -90 * (1 - smooth(0, 0.15, arrive));
+    if (!reduced && since < 0.22) {
+      slug = pick.prev;
+      flip = 90 * smooth(0, 0.22, since);
+      e = settle * (1 - smooth(0, 0.22, since));
+    } else if (!reduced && since < 0.44) {
+      slug = pick.slug;
+      flip = -90 * (1 - smooth(0.22, 0.44, since));
+      e = 0;
+    } else {
+      slug = pick.slug;
+      e = !reduced && since < 1.1 ? settle * smooth(0.44, 1.05, since) : settle;
+    }
+    layers = FEATURED.find((x) => x.slug === slug)?.layers ?? GENERIC;
+    active = hover;
+  }
+
+  const g = geometry(slug);
+  const PW = SCREEN_W + 20;
+  const PH = g.SH + 20;
+  const fit = Math.min(1.12, (box.h * (narrow ? 0.9 : 0.84)) / PH, (box.w * (narrow ? 0.74 : 0.62)) / PW);
+  const ry = (1 - e) * -14 + flip;
+  const rx = e * (narrow ? 48 : 54);
+  const rz = e * (narrow ? -24 : -38);
+  const sc = fit * (1 - (narrow ? 0.2 : 0.12) * e);
+
+  // Copy: one block per phase, faded by how close the scroll is to it.
+  const half = (0.5 / SEGS) * span;
+  const blockOp = (i: number) => 1 - smooth(half * 0.62, half * 0.98, Math.abs(p - (INTRO + (i + 0.5) / SEGS * span)));
+  const ops = reduced
+    ? [0, ...FEATURED.map(() => 0), 1]
+    : [1 - smooth(0.02, INTRO, p), ...FEATURED.map((_, i) => (inOutro ? 0 : blockOp(i))), smooth(1 - OUTRO - 0.01, 1 - OUTRO + 0.04, p)];
   const phase = (i: number) => ({
-    opacity: phases[i],
-    transform: `translateY(${Math.round((1 - phases[i]) * 30)}px)`,
-    pointerEvents: phases[i] > 0.5 ? ("auto" as const) : ("none" as const),
+    opacity: ops[i],
+    transform: `translateY(${Math.round((1 - ops[i]) * 24)}px)`,
+    pointerEvents: ops[i] > 0.5 ? ("auto" as const) : ("none" as const),
+    visibility: ops[i] < 0.01 ? ("hidden" as const) : undefined,
   });
-
-  const ry = (1 - e) * -14;
-  const rx = e * 54;
-  const rz = e * -38;
-  const sc = (1 - 0.12 * e) * fit;
+  const pickedName = PICKS.find((x) => x.slug === pick.slug)?.name ?? "";
+  const goTo = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const range = r.height - window.innerHeight;
+    const at = i < SEGS ? INTRO + ((i + 0.52) / SEGS) * span : 1 - OUTRO * 0.25;
+    window.scrollTo({ top: window.scrollY + r.top + range * at, behavior: "smooth" });
+  };
+  const step = inOutro ? SEGS : p < INTRO ? -1 : idx;
 
   return (
-    <section ref={ref} className={`layers${reduced ? " is-still" : ""}`} aria-labelledby="layers-title">
+    <section
+      ref={ref}
+      className={`layers${reduced ? " is-still" : ""}`}
+      style={{ height: reduced ? undefined : `${100 + SEGS * 95 + 120}vh` }}
+      aria-labelledby="layers-title"
+    >
       <div className="layers-sticky">
         <div className="layers-copy">
-          <div className="layers-phase" style={phase(0)}>
+          <div className="layers-phase" style={phase(0)} aria-hidden={ops[0] < 0.5}>
             <p className="layers-eyebrow">{t("Under the hood")}</p>
             <h2 id="layers-title">{t("What goes into an app that ships?")}</h2>
-            <p className="layers-lead">{t("Scroll, and one of them comes apart.")}</p>
+            <p className="layers-lead">{t("Scroll, and the apps come apart, one after another.")}</p>
           </div>
-          <div className="layers-phase" style={phase(1)}>
-            <p className="layers-eyebrow">{t("AISU · Arab Iron and Steel Union")}</p>
-            <h2>{t("Every screen, built in layers.")}</h2>
-            <ol className="layers-legend">
-              {LAYERS.map((l, i) => (
-                <li key={l.label} className={i === active ? "is-active" : undefined}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  {t(l.label)}
-                </li>
+          {FEATURED.map((f, i) => (
+            <div key={f.slug} className="layers-phase" style={phase(i + 1)} aria-hidden={ops[i + 1] < 0.5}>
+              <p className="layers-eyebrow">{t(f.eyebrow)}</p>
+              <h3>{t(f.title)}</h3>
+              <ol className="layers-legend">
+                {f.layers.map((l, j) => (
+                  <li key={l.label} className={i === idx && j === active ? "is-active" : undefined}>
+                    <span>{String(j + 1).padStart(2, "0")}</span>
+                    {t(l.label ?? "")}
+                  </li>
+                ))}
+              </ol>
+              <p className="layers-note">{t(f.note)}</p>
+            </div>
+          ))}
+          <div className="layers-phase layers-outro" style={phase(SEGS + 1)} aria-hidden={ops[SEGS + 1] < 0.5}>
+            <p className="layers-eyebrow">{t("Every app, layer by layer")}</p>
+            <h3>{t("Take any of them apart.")}</h3>
+            <p className="layers-lead">
+              {proApps.length} {t("store apps and five open-source products. Pick one.")}
+            </p>
+            <div className="layers-picks" role="group" aria-label={t("Apps to take apart")}>
+              {PICKS.map((a) => (
+                <button
+                  key={a.slug}
+                  type="button"
+                  aria-pressed={pick.slug === a.slug}
+                  onClick={() => choose(a.slug)}
+                >
+                  <span aria-hidden="true" style={{ background: a.dot }} />
+                  <bdi>{a.name}</bdi>
+                </button>
               ))}
-            </ol>
-            <p className="layers-note">{t("Flutter · Arabic right to left and English · interactive price charts")}</p>
-          </div>
-          <div className="layers-phase" style={phase(2)}>
-            <p className="layers-eyebrow">{t("Built the same way, app after app")}</p>
-            <h2>
-              {proApps.length} {t("apps on the App Store and Google Play.")}
-            </h2>
-            <p className="layers-lead">{t("Spark is rated 4.8 on the App Store.")}</p>
+            </div>
+            {layers !== GENERIC && inOutro && (
+              <ol className="layers-legend is-compact">
+                {layers.map((l, j) => (
+                  <li
+                    key={l.label}
+                    className={j === hover ? "is-active" : undefined}
+                    onPointerEnter={() => setHover(j)}
+                    onPointerLeave={() => setHover(-1)}
+                  >
+                    <span>{String(j + 1).padStart(2, "0")}</span>
+                    {t(l.label ?? "")}
+                  </li>
+                ))}
+              </ol>
+            )}
             <div className="layers-actions">
               <a className="button" href="#work">
                 {t("Where I built them")}
@@ -132,74 +388,89 @@ export function LayersStage() {
           </div>
         </div>
 
-        <div className="layers-stage" aria-hidden="true">
-          <div
-            className="layers-phone"
-            style={{
-              width: SCREEN_W + 20,
-              height: SCREEN_H + 20,
-              transform: `rotateY(${ry.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg) scale(${sc.toFixed(3)})`,
-            }}
-          >
-            {[-16, -13, -10, -7, -4].map((z, i) => (
-              <div key={z} className="layers-edge" style={{ transform: `translateZ(${z}px)`, background: ["#07080b", "#111318", "#1a1d24", "#242832", "#2f3440"][i] }} />
-            ))}
-            <div className="layers-body">
-              <div
-                className="layers-screen"
-                style={{
-                  backgroundImage: `url(${SHOT})`,
-                  backgroundSize: BG.size,
-                  backgroundPosition: `${BG.x}px ${BG.y}px`,
-                  opacity: 1 - 0.7 * e,
-                }}
-              />
-            </div>
-            {LAYERS.map((l, i) => {
-              const top = Math.round(l.a * SCREEN_H);
-              const h = Math.round((l.b - l.a) * SCREEN_H);
-              const on = i === active;
-              return (
+        <div className="layers-stage" ref={stageRef}>
+          <div className="layers-fit" style={{ width: PW * fit, height: PH * fit }} aria-hidden="true">
+            <div
+              className="layers-phone"
+              style={{
+                width: PW,
+                height: PH,
+                transform: `translate(-50%, -50%) scale(${sc.toFixed(4)}) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`,
+              }}
+            >
+              {[-16, -13, -10, -7, -4].map((z, i) => (
+                <div key={z} className="layers-edge" style={{ transform: `translateZ(${z}px)`, background: ["#07080b", "#111318", "#1a1d24", "#242832", "#2f3440"][i] }} />
+              ))}
+              <div className="layers-body">
                 <div
-                  key={l.label}
-                  className={`layers-slice${on ? " is-active" : ""}`}
+                  className="layers-screen"
                   style={{
-                    top: 10 + top,
-                    height: h,
-                    borderRadius: i === 0 ? "32px 32px 0 0" : i === LAYERS.length - 1 ? "0 0 32px 32px" : 0,
-                    transform: `translateZ(${Math.round(l.z * e)}px)`,
-                    boxShadow: `0 0 0 1.5px rgba(142,162,255,${((on ? 1 : 0.5) * e).toFixed(2)}), 0 24px 40px rgba(0,0,0,${(0.45 * e).toFixed(2)})`,
-                    backgroundImage: `url(${SHOT})`,
-                    backgroundSize: BG.size,
-                    backgroundPosition: `${BG.x}px ${BG.y - top}px`,
+                    backgroundImage: `url(${g.src})`,
+                    backgroundSize: g.size,
+                    backgroundPosition: `${g.x}px ${g.y}px`,
+                    opacity: 1 - 0.7 * e,
                   }}
                 />
-              );
-            })}
-            {LAYERS.map((l, i) => (
-              <span
-                key={`tag-${l.label}`}
-                className={`layers-tag${i === active ? " is-active" : ""}`}
-                style={{
-                  top: 10 + Math.round(((l.a + l.b) / 2) * SCREEN_H) - 12,
-                  left: SCREEN_W + 28,
-                  transform: `translateZ(${Math.round(l.z * e)}px)`,
-                  opacity: e,
-                }}
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-            ))}
+              </div>
+              {layers.map((l, i) => {
+                const top = Math.round(l.a * g.SH);
+                const h = Math.round((l.b - l.a) * g.SH);
+                const on = i === active;
+                return (
+                  <div
+                    key={i}
+                    className="layers-slice"
+                    style={{
+                      top: 10 + top,
+                      height: h,
+                      borderRadius: i === 0 ? "32px 32px 0 0" : i === layers.length - 1 ? "0 0 32px 32px" : 0,
+                      transform: `translateZ(${Math.round(Z[i] * e)}px)${on ? " translateX(-10px)" : ""}`,
+                      boxShadow: `0 0 0 1.5px rgba(142,162,255,${((on ? 1 : 0.5) * e).toFixed(2)}), 0 24px 40px rgba(0,0,0,${(0.45 * e).toFixed(2)})`,
+                      backgroundImage: `url(${g.src})`,
+                      backgroundSize: g.size,
+                      backgroundPosition: `${g.x}px ${g.y - top}px`,
+                    }}
+                  />
+                );
+              })}
+              {!narrow &&
+                layers.map((l, i) => (
+                  <span
+                    key={`tag-${i}`}
+                    className={`layers-tag${i === active ? " is-active" : ""}`}
+                    style={{
+                      top: 10 + Math.round(((l.a + l.b) / 2) * g.SH) - 12,
+                      left: SCREEN_W + 28,
+                      transform: `translateZ(${Math.round(Z[i] * e)}px)`,
+                      opacity: e,
+                    }}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                ))}
+            </div>
           </div>
-          <p className="layers-caption">{active >= 0 ? t(LAYERS[active].label) : ""}</p>
+          <p className="layers-caption" aria-hidden="true">
+            {active >= 0 && layers[active]?.label
+              ? t(layers[active].label as string)
+              : inOutro
+                ? pickedName
+                : ""}
+          </p>
         </div>
 
-        <div className="layers-progress" aria-hidden="true">
-          <span>
-            <span style={{ width: `${Math.round(p * 100)}%` }} />
-          </span>
-          {p < 0.2 ? t("Scroll to take it apart") : p < 0.75 ? t("Layer by layer") : t("Back together")}
-        </div>
+        {!reduced && (
+          <nav className="layers-steps" aria-label={t("Apps in this section")}>
+            {FEATURED.map((f, i) => (
+              <button key={f.slug} type="button" aria-current={step === i ? "step" : undefined} onClick={() => goTo(i)}>
+                <bdi>{f.slug === "makers-market" ? "Maker's Market" : PICKS.find((x) => x.slug === f.slug)?.name}</bdi>
+              </button>
+            ))}
+            <button type="button" aria-current={step === SEGS ? "step" : undefined} onClick={() => goTo(SEGS)}>
+              {t("Any app")}
+            </button>
+          </nav>
+        )}
       </div>
     </section>
   );
