@@ -1,0 +1,388 @@
+/* Home hero: a hand-held phone in front of a moving wall of store screenshots (HandWallHero). */
+.hw {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(100vh, 860px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 56px clamp(16px, 5vw, 96px) 40px;
+}
+
+.hw-wall {
+  position: absolute;
+  z-index: 0;
+  inset-inline-start: 28%;
+  top: -40%;
+  width: 1300px;
+  height: 1700px;
+  display: flex;
+  gap: 18px;
+  transform-style: preserve-3d;
+  transition: transform 900ms var(--ease);
+}
+
+.hw-col {
+  flex: 0 0 200px;
+  transform-style: preserve-3d;
+}
+
+.hw-col-track {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: hw-up 64s linear infinite;
+}
+
+.hw-col-track.is-down {
+  animation-name: hw-down;
+}
+
+.hw-col-track img {
+  display: block;
+  width: 200px;
+  height: auto;
+  border-radius: 22px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.hw-tint {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0.42;
+  pointer-events: none;
+  transition: background-color 900ms;
+}
+
+.hw-fade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, var(--bg) 3%, rgba(8, 9, 13, 0) 24%),
+    linear-gradient(90deg, var(--bg) 0%, rgba(8, 9, 13, 0.96) 30%, rgba(8, 9, 13, 0.55) 52%, rgba(8, 9, 13, 0.25) 100%);
+}
+
+[dir="rtl"] .hw-fade {
+  background:
+    linear-gradient(0deg, var(--bg) 3%, rgba(8, 9, 13, 0) 24%),
+    linear-gradient(270deg, var(--bg) 0%, rgba(8, 9, 13, 0.96) 30%, rgba(8, 9, 13, 0.55) 52%, rgba(8, 9, 13, 0.25) 100%);
+}
+
+.hw-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.hw-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hw-name {
+  margin: 22px 0 0;
+  font-size: clamp(52px, 8vw, 100px);
+  font-weight: 850;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.hw-line {
+  display: block;
+  overflow: hidden;
+}
+
+.hw-line > span {
+  display: block;
+  animation: hw-rise 900ms var(--ease) both;
+}
+
+.hw-tagline {
+  margin: 24px 0 0;
+  max-width: 500px;
+  font-size: 20px;
+  line-height: 1.45;
+  color: #d6d9e0;
+}
+
+.hw-role {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.hw-label {
+  margin: 28px 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hw-chips button {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(8, 9, 13, 0.55);
+  color: #fff;
+  font: 600 14px Inter, system-ui, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 300ms, color 300ms, border-color 300ms;
+}
+
+.hw-chips button[aria-checked="true"] {
+  background: #fff;
+  border-color: #fff;
+  color: var(--bg);
+}
+
+.hw-chips button > span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.hw-chips .hw-auto {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.hw-chips button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hw-now {
+  margin: 14px 0 0;
+  min-height: 24px;
+  font-size: 15px;
+  color: #c2c6cf;
+}
+
+.hw-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hw-stage {
+  position: relative;
+  z-index: 2;
+  justify-self: center;
+  width: 640px;
+  height: 810px;
+  margin-inline: calc((100% - 640px) / 2);
+  perspective: 1500px;
+}
+
+.hw-shadow {
+  position: absolute;
+  left: 190px;
+  top: 752px;
+  width: 300px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  filter: blur(20px);
+  animation: hw-shadow 7s ease-in-out infinite;
+}
+
+.hw-sway {
+  position: absolute;
+  left: 40px;
+  top: 0;
+  width: 560px;
+  height: 780px;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  animation: hw-sway 7s ease-in-out infinite;
+}
+
+.hw-tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 700ms var(--ease);
+}
+
+.hw-back,
+.hw-front {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 780px;
+}
+
+.hw-back {
+  transform: translateZ(-26px);
+}
+
+.hw-front {
+  transform: translateZ(22px);
+  pointer-events: none;
+}
+
+.hw-phone {
+  position: absolute;
+  left: 140px;
+  top: 40px;
+  width: 280px;
+  height: 580px;
+  transform-style: preserve-3d;
+}
+
+.hw-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 46px;
+}
+
+.hw-body {
+  position: absolute;
+  inset: 0;
+  padding: 10px;
+  border-radius: 46px;
+  background: #0e0f13;
+  box-shadow: inset 0 0 0 2px #50545f, inset 0 0 0 4px #121318, 0 40px 80px rgba(0, 0, 0, 0.45);
+}
+
+.hw-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 37px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.hw-shot {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top center;
+  backface-visibility: hidden;
+  transition: opacity 500ms, transform 800ms var(--ease);
+}
+
+.hw-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.22) 48%, rgba(255, 255, 255, 0) 62%);
+  background-size: 260% 100%;
+  transition: background-position 700ms;
+}
+
+@keyframes hw-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+@keyframes hw-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes hw-rise {
+  from { transform: translateY(105%); }
+}
+
+@keyframes hw-sway {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(-2deg) translateY(-14px); }
+}
+
+@keyframes hw-shadow {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(0.86); opacity: 0.38; }
+}
+
+/* Narrower screens: words first, the phone under them, the wall behind both. */
+/* Small laptops and tablets held sideways keep the two columns, with a smaller phone. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .hw-stage {
+    transform: scale(0.72);
+    margin-block: calc(-810px * 0.14);
+  }
+}
+
+@media (max-width: 899px) {
+  .hw {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 40px;
+    gap: 0;
+  }
+
+  .hw-wall {
+    inset-inline-start: -10%;
+    top: -10%;
+  }
+
+  .hw-fade,
+  [dir="rtl"] .hw-fade {
+    background: linear-gradient(180deg, var(--bg) 0%, rgba(8, 9, 13, 0.95) 56%, rgba(8, 9, 13, 0.5) 78%, var(--bg) 100%);
+  }
+
+  .hw-stage {
+    transform: scale(0.62);
+    transform-origin: top center;
+    margin-top: 12px;
+    margin-bottom: calc(-810px * 0.38);
+  }
+}
+
+@media (max-width: 520px) {
+  .hw-stage {
+    transform: scale(0.52);
+    margin-bottom: calc(-810px * 0.48);
+  }
+
+  .hw-tagline {
+    font-size: 18px;
+  }
+}
+
+.hw.is-still .hw-col-track,
+.hw.is-still .hw-sway,
+.hw.is-still .hw-shadow,
+.hw.is-still .hw-line > span {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hw-col-track,
+  .hw-sway,
+  .hw-shadow,
+  .hw-line > span {
+    animation: none;
+  }
+
+  .hw-wall,
+  .hw-tilt,
+  .hw-shot,
+  .hw-glare {
+    transition: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { t } from "../i18n";
 import { ArrowIcon } from "./Icons";
 import { alsoDelivered, proApps, type ProApp } from "../content";
@@ -11,8 +12,39 @@ const appShot = (slug: string, i: number) => `/pro/${slug}-${i}.webp`;
 /** Icon dock, featured app chapters and the track of other store apps. */
 export function ProShowcase({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
   const Heading = headingLevel === 1 ? "h1" : "h2";
+  const root = useRef<HTMLElement>(null);
+
+  // Each deck starts stacked and fans out as it rises into view.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const decks = Array.from(el.querySelectorAll<HTMLElement>(".deck"));
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      for (const d of decks) {
+        const r = d.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) continue;
+        const p = Math.max(0, Math.min(1, (vh - (r.top + r.height / 2)) / (vh * 0.45)));
+        d.style.setProperty("--fan", (0.15 + 0.85 * (1 - (1 - p) ** 2)).toFixed(3));
+      }
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, []);
+
   return (
-    <section aria-labelledby="apps-heading" className="pro">
+    <section ref={root} aria-labelledby="apps-heading" className="pro">
       <Heading id="apps-heading" className="pro-title">
         <span>17</span> {t("apps shipped to the App Store and Google Play.")}
       </Heading>

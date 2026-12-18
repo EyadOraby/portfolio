@@ -1,0 +1,337 @@
+/* RSVP Studio on a laptop and a phone, with a moving cursor (LiveDemo). */
+.demo {
+  padding: 96px clamp(16px, 5vw, 96px) 104px;
+  background: #0b0c10;
+  border-block: 1px solid var(--line);
+}
+
+.demo-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.demo-eyebrow {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.demo-head h2 {
+  margin: 14px 0 0;
+  max-width: 18ch;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.demo-toggle {
+  flex: none;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-rail {
+  position: relative;
+  margin-top: 32px;
+}
+
+.demo-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.demo-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.demo-tabs button {
+  flex: 0 0 auto;
+  min-width: 150px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease);
+}
+
+.demo-tabs button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--accent);
+  color: #0b0d14;
+}
+
+.demo-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 850ms cubic-bezier(0.65, 0, 0.35, 1), opacity 300ms;
+}
+
+.demo-cursor.is-on {
+  opacity: 1;
+}
+
+.demo-cursor svg {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+
+.demo-cursor path {
+  fill: #fff;
+  stroke: #050608;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.demo-click {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 60%, transparent);
+  animation: demo-click 500ms ease-out both;
+}
+
+@keyframes demo-click {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.demo-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+  margin-top: 36px;
+}
+
+.demo-stage {
+  --lid: 1;
+  --slide: 1;
+  --side: 1;
+  position: relative;
+  padding-bottom: 8%;
+  perspective: 1600px;
+}
+
+[dir="rtl"] .demo-stage {
+  --side: -1;
+}
+
+.demo-laptop {
+  transform-origin: 50% 100%;
+  transform: rotateX(calc((1 - var(--lid)) * -84deg));
+  width: 92%;
+  padding: 1.8%;
+  border-radius: 22px 22px 0 0;
+  background: #15171c;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.demo-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.demo-screen img,
+.demo-phone-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 500ms, transform 700ms var(--ease);
+}
+
+.demo-screen img {
+  transform: translateX(6%);
+}
+
+.demo-screen img.is-before {
+  transform: translateX(-6%);
+}
+
+.demo-screen img.is-on,
+.demo-phone-screen img.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.demo-base {
+  width: 100%;
+  margin-inline-start: -4%;
+  height: clamp(10px, 1.6vw, 22px);
+  border-radius: 0 0 18px 18px;
+  background: #262930;
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5);
+}
+
+.demo-phone {
+  transform: translateX(calc((1 - var(--slide)) * var(--side) * var(--slide-x, 180px)))
+    rotateY(calc((1 - var(--slide)) * var(--side) * -45deg));
+  opacity: var(--slide);
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: 23%;
+  aspect-ratio: 200 / 420;
+  padding: 1.6%;
+  border-radius: clamp(18px, 2.6vw, 34px);
+  background: #0e0f13;
+  box-shadow:
+    0 0 0 2px #2b2d35,
+    0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+.demo-phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(13px, 2vw, 27px);
+  overflow: hidden;
+  background: #f7f1e6;
+}
+
+.demo-count {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.demo-copy h3 {
+  margin: 12px 0 0;
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  animation: demo-in 500ms var(--ease) both;
+}
+
+@keyframes demo-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.demo-copy p.muted {
+  margin: 14px 0 0;
+  line-height: 1.55;
+}
+
+.demo-copy ul {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.demo-copy li {
+  display: flex;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+.demo-copy li::before {
+  content: "";
+  flex: none;
+  margin-top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.demo-open {
+  margin-top: 28px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 14px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .demo-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .demo {
+    padding-block: 56px 64px;
+  }
+  .demo-head {
+    align-items: start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .demo-tabs button {
+    min-width: 0;
+  }
+  .demo-laptop {
+    border-radius: 14px 14px 0 0;
+  }
+  .demo-phone {
+    --slide-x: 60px;
+    width: 28%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-screen img,
+  .demo-phone-screen img,
+  .demo-cursor {
+    transition: none;
+  }
+  .demo-copy h3 {
+    animation: none;
+  }
+}
