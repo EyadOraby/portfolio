@@ -260,4 +260,15 @@ export const uiArabic: Record<string, string> = {
   "The Maker's Market: Egyptian crafts, every piece naming its workshop.": "The Maker's Market: حِرف مصرية، وكل قطعة تحمل اسم ورشتها.",
   "Tabkha: customers, restaurant kitchens and admins in one food app.": "Tabkha: العملاء ومطابخ المطاعم والمشرفون في تطبيق طعام واحد.",
   "SANAD: public services for people with disabilities, with a staff portal.": "SANAD: خدمات عامة لذوي الإعاقة، مع بوابة للموظفين.",
+  // App shelf
+  "The shelf": "رف التطبيقات",
+  "Store apps I built at Apes Solutions, Talento and Status Strong, as they look on the stores.":
+    "تطبيقات بنيتها في Apes Solutions وTalento وStatus Strong، كما تظهر في المتاجر.",
+  "Scroll the shelf left": "حرّك الرف لليسار",
+  "Scroll the shelf right": "حرّك الرف لليمين",
+  "Filter apps": "تصفية التطبيقات",
+  Sports: "رياضة",
+  Business: "أعمال",
+  Events: "فعاليات",
+  Health: "صحة",
 };

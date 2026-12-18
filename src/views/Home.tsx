@@ -15,6 +15,7 @@ import { Playground } from "../components/Playground";
 import { ProShowcase } from "../components/ProShowcase";
 import { LayersStage } from "../components/LayersStage";
 import { HandWallHero } from "../components/HandWallHero";
+import { AppShelf } from "../components/AppShelf";
 import { ShotCycler } from "../components/ShotCycler";
 import { spotlight, useReveal } from "../components/hooks";
 import {
@@ -54,6 +55,8 @@ export function Home({
       <HandWallHero onPalette={onPalette} />
 
       <LayersStage />
+
+      <AppShelf />
 
       <ProShowcase />
 
