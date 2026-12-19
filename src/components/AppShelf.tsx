@@ -45,21 +45,40 @@ export function AppShelf() {
   const track = useRef<HTMLDivElement>(null);
   const apps = proApps.filter((a) => filter === "all" || GROUP[a.slug] === filter);
 
+  // Three copies of the list make an endless ring: the middle copy is the real one, and when
+  // the scroll drifts into a side copy it jumps back by one copy's width, which looks the same.
+  const loop = apps.length >= 4;
+  const copies = loop ? [0, 1, 2] : [1];
+
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    el.scrollTo({ left: 0 });
+    const sign = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+    const n = apps.length;
+    const setWidth = () => {
+      const first = el.children[0] as HTMLElement | undefined;
+      const next = el.children[n] as HTMLElement | undefined;
+      return first && next ? Math.abs(next.offsetLeft - first.offsetLeft) : 0;
+    };
+    el.scrollTo({ left: loop ? sign * setWidth() : 0 });
     let raf = 0;
     const paint = () => {
       raf = 0;
+      if (loop) {
+        const w = setWidth();
+        const pos = Math.abs(el.scrollLeft);
+        if (w > 0 && pos < w * 0.5) el.scrollLeft = sign * (pos + w);
+        else if (w > 0 && pos > w * 1.5) el.scrollLeft = sign * (pos - w);
+      }
       const box = el.getBoundingClientRect();
       const mid = box.left + box.width / 2;
       const half = Math.max(1, box.width / 2);
       for (const card of Array.from(el.children) as HTMLElement[]) {
         const r = card.getBoundingClientRect();
-        const d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - mid) / half));
+        const d = Math.max(-1.4, Math.min(1.4, (r.left + r.width / 2 - mid) / half));
         card.style.setProperty("--d", d.toFixed(3));
-        card.style.setProperty("--ad", Math.abs(d).toFixed(3));
+        card.style.setProperty("--ad", Math.min(1, Math.abs(d)).toFixed(3));
+        card.style.setProperty("--d2", (d * d).toFixed(3));
       }
     };
     const queue = () => {
@@ -73,7 +92,7 @@ export function AppShelf() {
       el.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
     };
-  }, [filter]);
+  }, [filter, loop, apps.length]);
 
   const nudge = (dir: -1 | 1) => {
     const el = track.current;
@@ -120,10 +139,12 @@ export function AppShelf() {
       </div>
 
       <div className="shelf-track" ref={track}>
-        {apps.map((a) => (
+        {copies.flatMap((copy) => apps.map((a) => (
           <a
-            key={a.slug}
+            key={`${copy}-${a.slug}`}
             href={`#app-${a.slug}`}
+            aria-hidden={copy === 1 ? undefined : true}
+            tabIndex={copy === 1 ? undefined : -1}
             className="shelf-card"
             style={{ "--c-bg": a.colors.bg, "--c-accent": a.colors.accent } as React.CSSProperties}
           >
@@ -145,7 +166,7 @@ export function AppShelf() {
               {a.category.split(" · ")[0]} · {a.year}
             </span>
           </a>
-        ))}
+        )))}
       </div>
     </section>
   );

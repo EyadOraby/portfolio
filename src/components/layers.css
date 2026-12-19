@@ -15,10 +15,6 @@
   align-items: center;
   gap: 32px;
   padding: 0 clamp(16px, 5vw, 96px);
-  background-image:
-    linear-gradient(rgba(142, 162, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(142, 162, 255, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 .layers-copy {
@@ -66,7 +62,7 @@
 
 .layers-legend li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
   padding: 9px 14px;
   border-radius: 10px;
@@ -75,7 +71,7 @@
   transition: background-color 300ms, color 300ms;
 }
 
-.layers-legend li span {
+.layers-legend li > span:first-child {
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--faint);
@@ -86,8 +82,25 @@
   color: var(--text);
 }
 
-.layers-legend li.is-active span {
+.layers-legend li.is-active > span:first-child {
   color: var(--accent);
+}
+
+.layers-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.layers-item small {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--faint);
+  transition: color 300ms;
+}
+
+.layers-legend li.is-active .layers-item small {
+  color: var(--muted);
 }
 
 .layers-note {

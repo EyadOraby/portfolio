@@ -304,7 +304,7 @@ button.widget:hover {
   scroll-margin-top: 6rem;
 }
 
-.chapter:nth-child(even) .deck {
+.chapter:nth-child(even) .shots {
   order: -1;
 }
 
@@ -395,30 +395,128 @@ button.widget:hover {
   opacity: 0.7;
 }
 
-/* Screens fan out from a soft glow in the app's own colour. */
-.deck {
+/* Each featured app shows its screens a different way (ProShowcase LAYOUTS); none overlap. */
+.shots {
   position: relative;
-  height: clamp(22rem, 46vw, 34rem);
   background: radial-gradient(55% 60% at 50% 55%, color-mix(in srgb, var(--c-bg) 70%, transparent), transparent 72%);
 }
 
-.deck img {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  height: 88%;
-  width: auto;
-  border-radius: 22px;
-  box-shadow: 0 40px 70px -34px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+.shots img {
+  display: block;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Arc: side by side on a gentle curve, opening up as it scrolls into view. */
+.shots-arc {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.4rem, 1.2vw, 0.9rem);
+  padding: 2rem 0 3rem;
+}
+
+.shots-arc img {
+  width: calc((100% - (var(--n) - 1) * 0.9rem) / var(--n));
+  max-width: 11rem;
+  min-width: 0;
   --o: calc(var(--i) - (var(--n) - 1) / 2);
-  transform: translate(-50%, -50%) translateX(calc(var(--o) * 34% * var(--fan, 1))) rotate(calc(var(--o) * 4deg * var(--fan, 1)));
+  transform: translateY(calc(var(--o) * var(--o) * 14px * var(--fan, 1))) rotate(calc(var(--o) * 5deg * var(--fan, 1)));
   transition: transform 0.25s linear;
 }
 
-.deck:hover img {
-  transition-duration: 0.7s;
-  transition-timing-function: var(--ease);
-  transform: translate(-50%, -50%) translateX(calc(var(--o) * 46%)) rotate(calc(var(--o) * 6deg)) translateY(-6px);
+/* Spotlight: one large screen, the others beside it to pick. */
+.shots-spotlight {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.shots-main {
+  justify-self: center;
+  width: min(100%, 15rem);
+  animation: shots-in 0.5s var(--ease);
+}
+
+.shots-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.shots-thumbs button {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+}
+
+.shots-thumbs button[aria-pressed="true"],
+.shots-thumbs button:hover {
+  opacity: 1;
+  border-color: var(--c-accent);
+  transform: translateY(-3px);
+}
+
+.shots-thumbs img {
+  width: 2.8rem;
+  border-radius: 9px;
+}
+
+@keyframes shots-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+}
+
+/* Mirror: a straight row with a reflection on the floor. */
+.shots-mirror {
+  display: flex;
+  gap: 0.9rem;
+  justify-content: center;
+  padding: 1.5rem 0 5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.shots-mirror img {
+  flex: 0 0 auto;
+  width: min(9.5rem, 30vw);
+  -webkit-box-reflect: below 10px linear-gradient(transparent 70%, rgba(255, 255, 255, 0.16));
+  transition: transform 0.4s var(--ease);
+}
+
+.shots-mirror img:hover {
+  transform: translateY(-8px);
+}
+
+/* Grid: staggered columns that rise in one after another. */
+.shots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  padding: 1rem 0;
+  max-width: 24rem;
+  justify-self: center;
+}
+
+.shots-grid img {
+  width: 100%;
+  transition: transform 0.4s var(--ease), translate 0.8s var(--ease) var(--delay, 0ms);
+}
+
+.shots-grid img:nth-child(even) {
+  margin-top: 2.5rem;
+}
+
+.shots-grid img:hover {
+  transform: rotate(-2deg) scale(1.03);
 }
 
 .track-title {
@@ -510,16 +608,24 @@ button.widget:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .chapter:nth-child(even) .deck {
+  .chapter:nth-child(even) .shots {
     order: 0;
   }
 
-  .deck {
-    height: 19rem;
+  .shots-arc {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-inline: 0.5rem;
+    scrollbar-width: none;
   }
 
-  .deck img {
-    height: 86%;
+  .shots-arc img {
+    flex: 0 0 auto;
+    width: 9rem;
+  }
+
+  .shots-mirror {
+    justify-content: flex-start;
   }
 
   .chapters {
@@ -599,28 +705,98 @@ button.widget:hover {
   max-width: 24ch;
 }
 
-.insight-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.3rem;
+.insight-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: 0.9rem;
+  margin-top: 1.6rem;
 }
 
-.insight-links a {
+/* Each side project as a card in its own colour, its screen floating out of it. */
+.insight-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  gap: 0.2rem;
+  min-height: 14rem;
+  padding: 1rem;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  background:
+    radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 62%),
+    var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.insight-card img {
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -0.6rem;
+  top: 0.8rem;
+  border-radius: 14px;
+  box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.7);
+  transform: rotate(8deg);
+  transition: transform 0.6s var(--ease);
+  animation: insight-float 6s ease-in-out infinite;
+  animation-delay: var(--delay, 0ms);
+}
+
+.insight-card img.is-phone {
+  width: 3.9rem;
+}
+
+.insight-card img.is-wide {
+  width: 8rem;
+  top: 1.2rem;
+}
+
+[dir="rtl"] .insight-card img {
+  transform: rotate(-8deg);
+}
+
+.insight-card:hover,
+.insight-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.insight-card:hover img {
+  transform: rotate(3deg) translateY(-6px) scale(1.04);
+}
+
+.insight-card-name,
+.insight-card-kind {
+  position: relative;
+  z-index: 1;
+}
+
+.insight-card-name {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  gap: 0.45rem;
+  font-weight: 600;
 }
 
-.insight-links a:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+.insight-card-kind {
+  font: 500 0.72rem ui-monospace, Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@keyframes insight-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
 }
 
 .insight-dot {
@@ -630,9 +806,14 @@ button.widget:hover {
   background: var(--accent);
 }
 
-.insight-links .insight-all {
-  border-color: transparent;
-  color: var(--muted);
+.insight-cta {
+  margin-top: 1.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insight-card img {
+    animation: none;
+  }
 }
 
 .home-more {
@@ -1044,3 +1225,69 @@ html[dir="rtl"] .pager svg {
   transform: translateY(-1px);
 }
 
+
+/* "More about me": each card in its own colour, with a soft glow that follows the cursor, a
+   gradient edge and a little lift, so the section has the same character as the rest of the page. */
+.home-more {
+  background: linear-gradient(90deg, var(--text), color-mix(in srgb, var(--accent) 70%, var(--text)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bento .widget {
+  --w: var(--accent);
+  isolation: isolate;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.bento .widget-projects {
+  --w: #e7a4b4;
+}
+
+.bento .widget-work {
+  --w: #8ea2ff;
+}
+
+.bento .widget-live {
+  --w: #5fd08f;
+}
+
+.bento .widget-stack {
+  --w: #f0b35a;
+}
+
+.bento .widget-metrics {
+  --w: #6fd3e6;
+}
+
+.bento .widget::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(60% 50% at 100% 0%, color-mix(in srgb, var(--w) 22%, transparent), transparent 70%),
+    radial-gradient(40% 40% at var(--mx) var(--my), color-mix(in srgb, var(--w) 14%, transparent), transparent 75%);
+  pointer-events: none;
+}
+
+.bento .widget:hover,
+.bento .widget:focus-within {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--w) 45%, var(--line));
+  box-shadow: 0 28px 60px -32px color-mix(in srgb, var(--w) 60%, transparent);
+}
+
+.bento .widget-label,
+.bento .widget-head strong {
+  color: color-mix(in srgb, var(--w) 55%, var(--text));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento .widget:hover,
+  .bento .widget:focus-within {
+    transform: none;
+  }
+}

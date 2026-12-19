@@ -247,7 +247,7 @@ export const uiArabic: Record<string, string> = {
   "Choose the app on the phone": "اختر التطبيق الظاهر على الهاتف",
   "Pause": "إيقاف مؤقت",
   "Play": "تشغيل",
-  "A hand holding a phone showing": "يد تمسك هاتفًا يعرض",
+  "A phone showing": "هاتف يعرض",
   "AISU: steel prices, statistics and industry news, in Arabic and English.": "AISU: أسعار الصلب والإحصاءات وأخبار الصناعة، بالعربية والإنجليزية.",
   "RSVP Studio: invitation pages with replies, meals and a dashboard.": "RSVP Studio: صفحات دعوة مع الردود والوجبات ولوحة تحكم.",
   "The Maker's Market: Egyptian crafts, every piece naming its workshop.": "The Maker's Market: حِرف مصرية، وكل قطعة تحمل اسم ورشتها.",
@@ -334,4 +334,9 @@ export const uiArabic: Record<string, string> = {
   "Apps in this section": "التطبيقات في هذا القسم",
   "Any app": "أي تطبيق",
   "Take it apart": "فكّكه",
+  "See all projects": "كل المشاريع",
+  "See other projects": "مشاريع أخرى",
+  "screen": "شاشة",
+  "screens": "الشاشات",
+  "Show screen": "عرض الشاشة",
 };

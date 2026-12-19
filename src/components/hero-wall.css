@@ -14,9 +14,8 @@
 .hw-wall {
   position: absolute;
   z-index: 0;
-  inset-inline-start: 28%;
+  inset-inline-start: -32%;
   top: -40%;
-  width: 1300px;
   height: 1700px;
   display: flex;
   gap: 18px;
@@ -64,13 +63,13 @@
   pointer-events: none;
   background:
     linear-gradient(0deg, var(--bg) 3%, rgba(8, 9, 13, 0) 24%),
-    linear-gradient(90deg, var(--bg) 0%, rgba(8, 9, 13, 0.96) 30%, rgba(8, 9, 13, 0.55) 52%, rgba(8, 9, 13, 0.25) 100%);
+    linear-gradient(90deg, rgba(8, 9, 13, 0.9) 0%, rgba(8, 9, 13, 0.78) 34%, rgba(8, 9, 13, 0.42) 56%, rgba(8, 9, 13, 0.2) 100%);
 }
 
 [dir="rtl"] .hw-fade {
   background:
     linear-gradient(0deg, var(--bg) 3%, rgba(8, 9, 13, 0) 24%),
-    linear-gradient(270deg, var(--bg) 0%, rgba(8, 9, 13, 0.96) 30%, rgba(8, 9, 13, 0.55) 52%, rgba(8, 9, 13, 0.25) 100%);
+    linear-gradient(270deg, rgba(8, 9, 13, 0.9) 0%, rgba(8, 9, 13, 0.78) 34%, rgba(8, 9, 13, 0.42) 56%, rgba(8, 9, 13, 0.2) 100%);
 }
 
 .hw-copy {
@@ -197,9 +196,9 @@
 
 .hw-shadow {
   position: absolute;
-  left: 190px;
-  top: 752px;
-  width: 300px;
+  left: 200px;
+  top: 706px;
+  width: 240px;
   height: 46px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.7);
@@ -225,28 +224,10 @@
   transition: transform 700ms var(--ease);
 }
 
-.hw-back,
-.hw-front {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 560px;
-  height: 780px;
-}
-
-.hw-back {
-  transform: translateZ(-26px);
-}
-
-.hw-front {
-  transform: translateZ(22px);
-  pointer-events: none;
-}
-
 .hw-phone {
   position: absolute;
   left: 140px;
-  top: 40px;
+  top: 96px;
   width: 280px;
   height: 580px;
   transform-style: preserve-3d;
@@ -342,7 +323,7 @@
 
   .hw-fade,
   [dir="rtl"] .hw-fade {
-    background: linear-gradient(180deg, var(--bg) 0%, rgba(8, 9, 13, 0.95) 56%, rgba(8, 9, 13, 0.5) 78%, var(--bg) 100%);
+    background: linear-gradient(180deg, rgba(8, 9, 13, 0.92) 0%, rgba(8, 9, 13, 0.82) 56%, rgba(8, 9, 13, 0.4) 78%, var(--bg) 100%);
   }
 
   .hw-stage {
