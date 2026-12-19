@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { t } from "../i18n";
 import { ArrowIcon } from "./Icons";
 import { openLayers } from "./LayersStage";
@@ -19,7 +19,7 @@ export function ProShowcase({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
   useEffect(() => {
     const el = root.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const decks = Array.from(el.querySelectorAll<HTMLElement>(".deck"));
+    const decks = Array.from(el.querySelectorAll<HTMLElement>(".shots-arc"));
     let raf = 0;
     const paint = () => {
       raf = 0;
@@ -148,23 +148,63 @@ function Chapter({ app, index }: { app: ProApp; index: number }) {
         </ul>
         <StoreLinks app={app} />
       </div>
-      <div
-        className="deck"
-        data-reveal="zoom"
-        style={{ "--n": shots.length } as React.CSSProperties}
-      >
-        {shots.map((src, i) => (
-          <img
-            key={src}
-            src={src}
-            alt={`${app.name} screen ${i + 1}`}
-            loading="lazy"
-            decoding="async"
-            style={{ "--i": i } as React.CSSProperties}
-          />
-        ))}
-      </div>
+      <Shots app={app} shots={shots} layout={LAYOUTS[index % LAYOUTS.length] ?? "arc"} />
     </article>
+  );
+}
+
+/** Each featured app shows its screens a different way, and none overlap. */
+const LAYOUTS = ["arc", "spotlight", "mirror", "grid"] as const;
+type Layout = (typeof LAYOUTS)[number];
+
+function Shots({ app, shots, layout }: { app: ProApp; shots: string[]; layout: Layout }) {
+  const [pick, setPick] = useState(0);
+  if (layout === "spotlight") {
+    return (
+      <div className="shots shots-spotlight" data-reveal="zoom">
+        <img
+          key={shots[pick]}
+          className="shots-main"
+          src={shots[pick]}
+          alt={`${app.name} ${t("screen")} ${pick + 1}`}
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="shots-thumbs" role="group" aria-label={`${app.name} ${t("screens")}`}>
+          {shots.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              aria-pressed={i === pick}
+              aria-label={`${t("Show screen")} ${i + 1}`}
+              onClick={() => setPick(i)}
+              onPointerEnter={() => setPick(i)}
+            >
+              <img src={src} alt="" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div
+      className={`shots shots-${layout}`}
+      data-reveal={layout === "grid" ? undefined : "zoom"}
+      style={{ "--n": shots.length } as React.CSSProperties}
+    >
+      {shots.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt={`${app.name} ${t("screen")} ${i + 1}`}
+          loading="lazy"
+          decoding="async"
+          data-reveal={layout === "grid" ? "up" : undefined}
+          style={{ "--i": i, "--delay": `${i * 90}ms` } as React.CSSProperties}
+        />
+      ))}
+    </div>
   );
 }
 

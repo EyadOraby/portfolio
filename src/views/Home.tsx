@@ -123,21 +123,38 @@ export function Home({
             "A multi-event RSVP builder live on Vercel, Collector for coins and banknotes read by Claude, and Flutter apps with web demos you can open right now.",
           )}
         </p>
-        <div className="insight-links">
-          {projects.slice(1, 6).map((p) => (
-            <a
-              key={p.slug}
-              href={`#projects/${p.slug}`}
-              style={{ "--accent": p.accent } as React.CSSProperties}
-            >
-              <span className="insight-dot" aria-hidden="true" />
-              {p.name}
-            </a>
-          ))}
-          <a href="#projects" className="insight-all">
-            {t("All case studies")} <ArrowIcon />
-          </a>
+        <div className="insight-cards">
+          {projects.slice(1, 6).map((p, i) => {
+            const shot = p.shots.find((x) => x.device === "phone") ?? p.shots[0];
+            return (
+              <a
+                key={p.slug}
+                href={`#projects/${p.slug}`}
+                className="insight-card"
+                data-reveal="up"
+                style={{ "--accent": p.accent, "--delay": `${i * 90}ms` } as React.CSSProperties}
+              >
+                {shot ? (
+                  <img
+                    className={shot.device === "phone" ? "is-phone" : "is-wide"}
+                    src={shot.src.replace(/\.webp$/, "-thumb.webp")}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : null}
+                <span className="insight-card-name">
+                  <span className="insight-dot" aria-hidden="true" />
+                  <bdi>{p.name}</bdi>
+                </span>
+                <span className="insight-card-kind">{t(p.kind)}</span>
+              </a>
+            );
+          })}
         </div>
+        <a href="#projects" className="button insight-cta">
+          {t("See all projects")} <ArrowIcon />
+        </a>
       </aside>
 
       <ProShowcase />

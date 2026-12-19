@@ -1,8 +1,6 @@
 /* RSVP Studio on a laptop and a phone, with a moving cursor (LiveDemo). */
 .demo {
   padding: 96px clamp(16px, 5vw, 96px) 104px;
-  background: #0b0c10;
-  border-block: 1px solid var(--line);
 }
 
 .demo-head {
@@ -284,8 +282,31 @@
   background: var(--accent);
 }
 
-.demo-open {
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 28px;
+}
+
+.demo-more {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.demo-more:hover {
+  border-color: var(--accent);
+}
+
+.demo-open {
   height: 48px;
   padding: 0 20px;
   border-radius: 14px;

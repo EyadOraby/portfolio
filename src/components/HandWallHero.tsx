@@ -7,7 +7,7 @@ import { LangToggle } from "./LangToggle";
 import "./hero-wall.css";
 
 /**
- * The home page's hero: a hand holding a phone, in front of a slowly moving wall of real App
+ * The home page's hero: a phone showing the apps, in front of a slowly moving wall of real App
  * Store screenshots. Both tilt in 3D with the pointer. The phone shows one app at a time,
  * picked by the visitor or changing by itself every few seconds.
  */
@@ -36,7 +36,9 @@ const COLUMNS = [
   [shot("egypt-international-boat-show", 3), shot("spark-merchant", 1), shot("bullsports-club", 1), shot("status-strong", 3), shot("smash-padel", 2), shot("aisu", 4)],
   [shot("riseup", 2), shot("spark-entertainment", 1), shot("tamreena", 2), shot("arab-steel-summit", 2), shot("footfit", 2), shot("padbol-egypt", 2)],
 ];
-const DEPTH = [-90, 50, -20, 100, 0, -60];
+// Four more columns, each a rotated copy of one above, so the wall spans the whole hero.
+const WALL = [...COLUMNS, ...COLUMNS.slice(0, 4).map((col, i) => [...col.slice(i + 2), ...col.slice(0, i + 2)])];
+const DEPTH = [-90, 50, -20, 100, 0, -60, 70, -40, 30, -80];
 
 const REST = { ty: -12, tx: 4, wx: 18, wy: -22, glare: 50 };
 
@@ -122,7 +124,7 @@ export function HandWallHero({ onPalette }: { onPalette: () => void }) {
         aria-hidden="true"
         style={{ transform: `perspective(1800px) rotateX(${tilt.wx}deg) rotateY(${tilt.wy}deg) rotateZ(8deg)` }}
       >
-        {COLUMNS.map((col, i) => (
+        {WALL.map((col, i) => (
           <div key={i} className="hw-col" style={{ transform: `translateZ(${DEPTH[i]}px)` }}>
             <div className={`hw-col-track ${i % 2 ? "is-down" : "is-up"}`} style={{ animationDuration: `${58 + i * 4}s` }}>
               {[...col, ...col].map((src, j) => (
@@ -209,32 +211,7 @@ export function HandWallHero({ onPalette }: { onPalette: () => void }) {
         <div className="hw-shadow" aria-hidden="true" />
         <div className="hw-sway">
           <div className="hw-tilt" style={{ transform: `rotateY(${tilt.ty}deg) rotateX(${tilt.tx}deg)` }}>
-            <svg className="hw-back" aria-hidden="true" viewBox="0 0 560 780">
-              <defs>
-                <linearGradient id="hwBack" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#dba57f" />
-                  <stop offset="0.6" stopColor="#c48a64" />
-                  <stop offset="1" stopColor="#a8704e" />
-                </linearGradient>
-                <linearGradient id="hwSleeve" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stopColor="#121931" />
-                  <stop offset="0.5" stopColor="#24335c" />
-                  <stop offset="1" stopColor="#10162b" />
-                </linearGradient>
-                <linearGradient id="hwCuff" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#ffffff" />
-                  <stop offset="1" stopColor="#d6d6cf" />
-                </linearGradient>
-              </defs>
-              <path d="M146 780 L190 648 L410 648 L456 780 Z" fill="url(#hwSleeve)" />
-              <path d="M236 690 L226 780 M376 690 L388 780" stroke="rgba(255,255,255,0.07)" strokeWidth="3" />
-              <rect x="192" y="614" width="216" height="44" rx="12" fill="url(#hwCuff)" />
-              <circle cx="382" cy="636" r="5" fill="#b4b4ac" />
-              <path d="M208 620 C178 588 130 556 122 500 L124 432 C126 402 426 402 430 432 L436 520 C436 578 406 604 394 620 Z" fill="url(#hwBack)" />
-              <path d="M150 520 C170 560 200 590 232 610" stroke="rgba(120,70,45,0.25)" strokeWidth="3" fill="none" strokeLinecap="round" />
-            </svg>
-
-            <div className="hw-phone" role="img" aria-label={`${t("A hand holding a phone showing")} ${cur.name}`}>
+            <div className="hw-phone" role="img" aria-label={`${t("A phone showing")} ${cur.name}`}>
               {[-14, -12, -10, -8, -6, -4, -2].map((z, i) => (
                 <div
                   key={z}
@@ -262,40 +239,6 @@ export function HandWallHero({ onPalette }: { onPalette: () => void }) {
               </div>
             </div>
 
-            <svg className="hw-front" aria-hidden="true" viewBox="0 0 560 780">
-              <defs>
-                <linearGradient id="hwSkin" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#ebb893" />
-                  <stop offset="0.55" stopColor="#cf9470" />
-                  <stop offset="1" stopColor="#b47753" />
-                </linearGradient>
-                <radialGradient id="hwHi" cx="0.35" cy="0.3" r="0.65">
-                  <stop offset="0" stopColor="#fff0e0" stopOpacity="0.55" />
-                  <stop offset="1" stopColor="#fff0e0" stopOpacity="0" />
-                </radialGradient>
-                <filter id="hwBlur" x="-30%" y="-30%" width="160%" height="160%">
-                  <feGaussianBlur stdDeviation="6" />
-                </filter>
-              </defs>
-              <path d="M150 560 C140 520 150 470 176 434 C192 410 208 392 222 384" stroke="rgba(0,0,0,0.35)" strokeWidth="14" fill="none" filter="url(#hwBlur)" />
-              <rect x="404" y="236" width="22" height="196" rx="11" fill="rgba(0,0,0,0.4)" filter="url(#hwBlur)" />
-              <path d="M118 566 C106 520 112 468 142 428 C160 402 178 380 196 368 C212 358 230 372 220 392 C208 418 190 442 176 472 C164 500 160 534 164 566 Z" fill="url(#hwSkin)" />
-              <path d="M118 566 C106 520 112 468 142 428 C160 402 178 380 196 368 C212 358 230 372 220 392 C208 418 190 442 176 472 C164 500 160 534 164 566 Z" fill="url(#hwHi)" />
-              <path d="M150 474 C158 466 166 460 175 456" stroke="rgba(120,70,45,0.38)" strokeWidth="2" fill="none" strokeLinecap="round" />
-              <ellipse cx="206" cy="378" rx="10" ry="7" transform="rotate(-38 206 378)" fill="#f5d2bb" />
-              {[
-                [398, 232, 80, 52, 26, -8, 438, 258],
-                [400, 283, 84, 52, 26, -3, 442, 309],
-                [400, 334, 80, 50, 25, 2, 440, 359],
-                [398, 383, 70, 46, 23, 7, 433, 406],
-              ].map(([x, y, w, h, r, a, cx, cy]) => (
-                <g key={y} transform={`rotate(${a} ${cx} ${cy})`}>
-                  <rect x={x} y={y} width={w} height={h} rx={r} fill="url(#hwSkin)" />
-                  <rect x={x} y={y} width={w} height={h} rx={r} fill="url(#hwHi)" />
-                </g>
-              ))}
-              <path d="M424 284 Q450 280 476 276 M424 334 Q452 334 480 333 M424 384 Q450 386 474 389" fill="none" stroke="rgba(120,70,45,0.4)" strokeWidth="2" strokeLinecap="round" />
-            </svg>
           </div>
         </div>
       </div>

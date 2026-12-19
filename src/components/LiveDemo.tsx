@@ -247,9 +247,14 @@ export function LiveDemo() {
               <li key={p}>{t(p)}</li>
             ))}
           </ul>
-          <a className="demo-open" href="https://wedding-rsvp-tau-five.vercel.app" target="_blank" rel="noopener noreferrer">
-            {t("Open the live site")}
-          </a>
+          <div className="demo-actions">
+            <a className="demo-open" href="https://wedding-rsvp-tau-five.vercel.app" target="_blank" rel="noopener noreferrer">
+              {t("Open the live site")}
+            </a>
+            <a className="demo-more" href="#projects">
+              {t("See other projects")}
+            </a>
+          </div>
         </div>
       </div>
     </section>

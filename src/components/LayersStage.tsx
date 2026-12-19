@@ -12,7 +12,7 @@ import "./layers.css";
 
 type Crop = readonly [number, number, number, number];
 type Shot = { src: string; w: number; h: number; crop: Crop };
-type Layer = { label?: string; a: number; b: number };
+type Layer = { label?: string; how?: string; a: number; b: number };
 
 const own = (name: string): Shot => ({ src: `/shots/${name}-390.webp`, w: 390, h: 844, crop: [0, 0, 1, 1] });
 const store = (file: string, w: number, h: number, crop: Crop): Shot => ({ src: `/pro/${file}.webp`, w, h, crop });
@@ -47,52 +47,26 @@ const FEATURED: { slug: string; eyebrow: string; title: string; note: string; la
     slug: "aisu",
     eyebrow: "AISU · Arab Iron and Steel Union",
     title: "Every screen, built in layers.",
-    note: "Flutter · Arabic right to left and English · interactive price charts",
+    note: "Flutter · built alongside the product and backend teams · Arabic right to left and English",
     layers: [
-      { label: "App bar: notifications, profile, settings", a: 0, b: 0.11 },
-      { label: "Featured stories carousel", a: 0.11, b: 0.37 },
-      { label: "News feed, right to left in Arabic", a: 0.37, b: 0.73 },
-      { label: "Partner banners", a: 0.73, b: 0.85 },
-      { label: "Tab bar: five sections", a: 0.85, b: 1 },
+      { label: "App bar: notifications, profile, settings", how: "Flutter widgets that mirror for Arabic, right to left", a: 0, b: 0.11 },
+      { label: "Featured stories carousel", how: "Industry news from the union, served by the backend team's API", a: 0.11, b: 0.37 },
+      { label: "News feed, right to left in Arabic", how: "One layout for both languages: text, icons and swipes flip direction", a: 0.37, b: 0.73 },
+      { label: "Partner banners", how: "Shown in Arabic and English from the same content", a: 0.73, b: 0.85 },
+      { label: "Tab bar: five sections", how: "Steel prices with interactive charts, statistics, the Arab Steel Map, news and members", a: 0.85, b: 1 },
     ],
   },
   {
-    slug: "hpadel",
-    eyebrow: "HPadel · padel court booking",
-    title: "Booking a court, layer by layer.",
-    note: "Flutter · court booking, a calendar and a news feed",
+    slug: "rsvp-studio",
+    eyebrow: "RSVP Studio · live on Vercel",
+    title: "An invitation page, built in layers.",
+    note: "Next.js · TypeScript · Prisma · Postgres · Tailwind · 160+ tests in CI",
     layers: [
-      { label: "Greeting and notifications", a: 0, b: 0.14 },
-      { label: "Discover banner", a: 0.14, b: 0.36 },
-      { label: "Book a court and tournaments", a: 0.36, b: 0.53 },
-      { label: "Matches and the academy", a: 0.53, b: 0.69 },
-      { label: "Top locations", a: 0.69, b: 1 },
-    ],
-  },
-  {
-    slug: "makers-market",
-    eyebrow: "The Maker's Market · open source",
-    title: "A shop where every piece names its maker.",
-    note: "Flutter · BLoC · English and Arabic · works offline",
-    layers: [
-      { label: "Header and product search", a: 0, b: 0.2 },
-      { label: "Meet the makers banner", a: 0.2, b: 0.43 },
-      { label: "Craft filters", a: 0.43, b: 0.5 },
-      { label: "Popular pieces, priced in pounds", a: 0.5, b: 0.92 },
-      { label: "Tab bar: shop, wishlist, cart, orders", a: 0.92, b: 1 },
-    ],
-  },
-  {
-    slug: "tabkha",
-    eyebrow: "Tabkha · open source",
-    title: "One food app for customers, kitchens and admins.",
-    note: "Flutter · Riverpod · Hive · Firebase Auth",
-    layers: [
-      { label: "Greeting and search", a: 0, b: 0.27 },
-      { label: "Live order tracker", a: 0.27, b: 0.37 },
-      { label: "Cuisine filters", a: 0.37, b: 0.44 },
-      { label: "Top rated near you", a: 0.44, b: 0.92 },
-      { label: "Tab bar: order, recipes, orders, account", a: 0.92, b: 1 },
+      { label: "Names and date", how: "Type and colours from the event's design preset, one of twelve", a: 0, b: 0.24 },
+      { label: "When and where", how: "Event details kept in Postgres through Prisma", a: 0.24, b: 0.34 },
+      { label: "Reply and add to calendar", how: "The reply form and the API share one zod validation, checked on the server", a: 0.34, b: 0.44 },
+      { label: "Our story", how: "Sections the host orders in a live-preview builder, from five event templates", a: 0.44, b: 0.66 },
+      { label: "The day's schedule", how: "Next.js App Router pages on Vercel, deployed on every merge", a: 0.66, b: 1 },
     ],
   },
 ];
@@ -107,12 +81,14 @@ const GENERIC: Layer[] = [
 const Z = [150, 105, 65, 35, 190];
 
 /** Everything the picker offers: the open-source products first, then the store apps. */
+const FIRST = ["arab-steel-summit", "egypt-international-boat-show"];
 const PICKS = [
+  ...proApps.filter((a) => FIRST.includes(a.slug)).map((a) => ({ slug: a.slug, name: a.name, dot: a.colors.accent })),
   ...["rsvp-studio", "collector", "makers-market", "tabkha", "sanad"].flatMap((slug) => {
     const p = projects.find((x) => x.slug === slug);
     return p ? [{ slug, name: p.name, dot: p.accent }] : [];
   }),
-  ...proApps.filter((a) => SHOTS[a.slug]).map((a) => ({ slug: a.slug, name: a.name, dot: a.colors.accent })),
+  ...proApps.filter((a) => SHOTS[a.slug] && !FIRST.includes(a.slug)).map((a) => ({ slug: a.slug, name: a.name, dot: a.colors.accent })),
 ];
 
 const SCREEN_W = 260;
@@ -154,7 +130,7 @@ export function LayersStage() {
   const [, setTick] = useState(0);
   const [box, setBox] = useState({ w: 600, h: 700 });
   const [reduced, setReduced] = useState(false);
-  const [pick, setPick] = useState({ slug: "rsvp-studio", prev: "rsvp-studio", at: -1e9 });
+  const [pick, setPick] = useState({ slug: "arab-steel-summit", prev: "arab-steel-summit", at: -1e9 });
   const [hover, setHover] = useState(-1);
 
   const pickAt = useRef(-1e9);
@@ -165,9 +141,9 @@ export function LayersStage() {
     const loop = () => {
       raf.current = 0;
       const d = target.current - shown.current;
-      shown.current = Math.abs(d) < 0.0004 ? target.current : shown.current + d * 0.18;
+      shown.current = Math.abs(d) < 0.0004 ? target.current : shown.current + d * 0.1;
       setTick((n) => n + 1);
-      if (shown.current !== target.current || performance.now() - pickAt.current < 1200) {
+      if (shown.current !== target.current || performance.now() - pickAt.current < 1900) {
         raf.current = requestAnimationFrame(loop);
       }
     };
@@ -258,25 +234,25 @@ export function LayersStage() {
     const f = FEATURED[idx];
     slug = f.slug;
     layers = f.layers;
-    e = p < INTRO ? 0 : smooth(0.12, 0.36, s) * (1 - smooth(0.7, 0.88, s));
-    if (s > 0.9) flip = smooth(0.9, 1, s) * 90;
-    else if (idx > 0 && s < 0.1) flip = -90 * (1 - smooth(0, 0.1, s));
-    if (s >= 0.36 && s < 0.7) active = Math.min(4, Math.floor((s - 0.36) / 0.068));
+    e = p < INTRO ? 0 : smooth(0.16, 0.42, s) * (1 - smooth(0.66, 0.86, s));
+    if (s > 0.86) flip = smooth(0.86, 1, s) * 90;
+    else if (idx > 0 && s < 0.14) flip = -90 * (1 - smooth(0, 0.14, s));
+    if (s >= 0.42 && s < 0.66) active = Math.min(4, Math.floor((s - 0.42) / 0.048));
   } else {
     const since = (now - pick.at) / 1000;
     const settle = reduced ? 0.8 : 0.9 * smooth(0.15, 1, arrive);
     flip = reduced ? 0 : -90 * (1 - smooth(0, 0.15, arrive));
-    if (!reduced && since < 0.22) {
+    if (!reduced && since < 0.36) {
       slug = pick.prev;
-      flip = 90 * smooth(0, 0.22, since);
-      e = settle * (1 - smooth(0, 0.22, since));
-    } else if (!reduced && since < 0.44) {
+      flip = 90 * smooth(0, 0.36, since);
+      e = settle * (1 - smooth(0, 0.36, since));
+    } else if (!reduced && since < 0.72) {
       slug = pick.slug;
-      flip = -90 * (1 - smooth(0.22, 0.44, since));
+      flip = -90 * (1 - smooth(0.36, 0.72, since));
       e = 0;
     } else {
       slug = pick.slug;
-      e = !reduced && since < 1.1 ? settle * smooth(0.44, 1.05, since) : settle;
+      e = !reduced && since < 1.75 ? settle * smooth(0.72, 1.7, since) : settle;
     }
     layers = FEATURED.find((x) => x.slug === slug)?.layers ?? GENERIC;
     active = hover;
@@ -318,7 +294,7 @@ export function LayersStage() {
     <section
       ref={ref}
       className={`layers${reduced ? " is-still" : ""}`}
-      style={{ height: reduced ? undefined : `${100 + SEGS * 95 + 120}vh` }}
+      style={{ height: reduced ? undefined : `${100 + SEGS * 140 + 140}vh` }}
       aria-labelledby="layers-title"
     >
       <div className="layers-sticky">
@@ -336,7 +312,10 @@ export function LayersStage() {
                 {f.layers.map((l, j) => (
                   <li key={l.label} className={i === idx && j === active ? "is-active" : undefined}>
                     <span>{String(j + 1).padStart(2, "0")}</span>
-                    {t(l.label ?? "")}
+                    <span className="layers-item">
+                      {t(l.label ?? "")}
+                      {l.how ? <small>{t(l.how)}</small> : null}
+                    </span>
                   </li>
                 ))}
               </ol>
@@ -372,7 +351,10 @@ export function LayersStage() {
                     onPointerLeave={() => setHover(-1)}
                   >
                     <span>{String(j + 1).padStart(2, "0")}</span>
-                    {t(l.label ?? "")}
+                    <span className="layers-item">
+                      {t(l.label ?? "")}
+                      {l.how ? <small>{t(l.how)}</small> : null}
+                    </span>
                   </li>
                 ))}
               </ol>
@@ -451,8 +433,8 @@ export function LayersStage() {
             </div>
           </div>
           <p className="layers-caption" aria-hidden="true">
-            {active >= 0 && layers[active]?.label
-              ? t(layers[active].label as string)
+            {active >= 0 && (layers[active]?.how ?? layers[active]?.label)
+              ? t((layers[active].how ?? layers[active].label) as string)
               : inOutro
                 ? pickedName
                 : ""}
@@ -463,7 +445,7 @@ export function LayersStage() {
           <nav className="layers-steps" aria-label={t("Apps in this section")}>
             {FEATURED.map((f, i) => (
               <button key={f.slug} type="button" aria-current={step === i ? "step" : undefined} onClick={() => goTo(i)}>
-                <bdi>{f.slug === "makers-market" ? "Maker's Market" : PICKS.find((x) => x.slug === f.slug)?.name}</bdi>
+                <bdi>{PICKS.find((x) => x.slug === f.slug)?.name}</bdi>
               </button>
             ))}
             <button type="button" aria-current={step === SEGS ? "step" : undefined} onClick={() => goTo(SEGS)}>

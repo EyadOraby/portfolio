@@ -112,13 +112,15 @@
 .shelf-card {
   --d: 0;
   --ad: 0;
+  --d2: 0;
   flex: 0 0 var(--w);
   scroll-snap-align: center;
   color: inherit;
   text-decoration: none;
-  transform: perspective(900px) rotateY(calc(var(--d) * 42deg))
-    scale(calc(1 - var(--ad) * 0.14));
-  opacity: calc(1 - var(--ad) * 0.45);
+  /* A ring: cards turn towards the middle, curve away and draw closer together as they go. */
+  transform: perspective(1100px) translateX(calc(var(--d) * -18%)) translateZ(calc(var(--d2) * -220px))
+    rotateY(calc(var(--d) * 48deg)) scale(calc(1 - var(--ad) * 0.08));
+  opacity: calc(1 - var(--ad) * 0.5);
   transition: opacity 200ms linear;
   will-change: transform;
 }
