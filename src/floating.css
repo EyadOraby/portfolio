@@ -1225,9 +1225,8 @@ html[dir="rtl"] .pager svg {
   transform: translateY(-1px);
 }
 
-
-/* "More about me": each card in its own colour, with a soft glow that follows the cursor, a
-   gradient edge and a little lift, so the section has the same character as the rest of the page. */
+/* "More about me": every card sits in a soft, rounded surround with its own corner shape and a
+   wide, spread shadow. Hovering lifts it and deepens the shadow; no colour change. */
 .home-more {
   background: linear-gradient(90deg, var(--text), color-mix(in srgb, var(--accent) 70%, var(--text)));
   -webkit-background-clip: text;
@@ -1236,53 +1235,57 @@ html[dir="rtl"] .pager svg {
 }
 
 .bento .widget {
-  --w: var(--accent);
-  isolation: isolate;
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+  padding: 1.25rem;
+  overflow: hidden;
+  border-radius: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  box-shadow:
+    0 50px 90px -50px rgba(0, 0, 0, 0.85),
+    0 18px 40px -30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 
 .bento .widget-projects {
-  --w: #e7a4b4;
+  border-radius: 44px 44px 44px 16px;
 }
 
 .bento .widget-work {
-  --w: #8ea2ff;
+  border-radius: 16px 44px 44px 44px;
 }
 
 .bento .widget-live {
-  --w: #5fd08f;
+  border-radius: 44px 16px 44px 44px;
 }
 
 .bento .widget-stack {
-  --w: #f0b35a;
+  border-radius: 44px 44px 16px 44px;
+  padding-bottom: 0;
 }
 
 .bento .widget-metrics {
-  --w: #6fd3e6;
-}
-
-.bento .widget::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background:
-    radial-gradient(60% 50% at 100% 0%, color-mix(in srgb, var(--w) 22%, transparent), transparent 70%),
-    radial-gradient(40% 40% at var(--mx) var(--my), color-mix(in srgb, var(--w) 14%, transparent), transparent 75%);
-  pointer-events: none;
+  border-radius: 999px;
+  padding: 1.25rem 2rem;
 }
 
 .bento .widget:hover,
 .bento .widget:focus-within {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--w) 45%, var(--line));
-  box-shadow: 0 28px 60px -32px color-mix(in srgb, var(--w) 60%, transparent);
+  transform: translateY(-4px);
+  box-shadow:
+    0 70px 120px -55px rgba(0, 0, 0, 0.9),
+    0 24px 50px -32px rgba(0, 0, 0, 0.7);
 }
 
-.bento .widget-label,
-.bento .widget-head strong {
-  color: color-mix(in srgb, var(--w) 55%, var(--text));
+/* The toolbox's falling logos stay inside the rounded card. */
+.bento .widget-stack .playground {
+  border-bottom: 0;
+  border-radius: 0 0 16px 44px;
+}
+
+@media (max-width: 720px) {
+  .bento .widget-metrics {
+    border-radius: 36px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1291,3 +1294,4 @@ html[dir="rtl"] .pager svg {
     transform: none;
   }
 }
+
