@@ -1238,11 +1238,15 @@ html[dir="rtl"] .pager svg {
   padding: 1.25rem;
   overflow: hidden;
   border-radius: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  /* Glass: a near-invisible edge, a faint frosted fill and a soft highlight along the top. */
+  border: 1px solid rgba(255, 255, 255, 0.025);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.006));
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   box-shadow:
-    0 50px 90px -50px rgba(0, 0, 0, 0.85),
-    0 18px 40px -30px rgba(0, 0, 0, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 50px 90px -50px rgba(0, 0, 0, 0.8),
+    0 18px 40px -30px rgba(0, 0, 0, 0.55);
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 
@@ -1272,6 +1276,7 @@ html[dir="rtl"] .pager svg {
 .bento .widget:focus-within {
   transform: translateY(-4px);
   box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 70px 120px -55px rgba(0, 0, 0, 0.9),
     0 24px 50px -32px rgba(0, 0, 0, 0.7);
 }
