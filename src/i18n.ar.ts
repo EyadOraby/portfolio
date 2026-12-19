@@ -250,7 +250,7 @@ export const uiArabic: Record<string, string> = {
   "A phone showing": "هاتف يعرض",
   "AISU: steel prices, statistics and industry news, in Arabic and English.": "AISU: أسعار الصلب والإحصاءات وأخبار الصناعة، بالعربية والإنجليزية.",
   "RSVP Studio: invitation pages with replies, meals and a dashboard.": "RSVP Studio: صفحات دعوة مع الردود والوجبات ولوحة تحكم.",
-  "The Maker's Market: Egyptian crafts, every piece naming its workshop.": "The Maker's Market: حِرف مصرية، وكل قطعة تحمل اسم ورشتها.",
+  "The Maker's Market: Egyptian crafts, every piece naming its workshop.": "سوق الصنّاع: حِرف مصرية، وكل قطعة تحمل اسم ورشتها.",
   "Tabkha: customers, restaurant kitchens and admins in one food app.": "طبخة: العملاء ومطابخ المطاعم والمشرفون في تطبيق طعام واحد.",
   "SANAD: public services for people with disabilities, with a staff portal.": "سند: خدمات عامة لذوي الإعاقة، مع بوابة للموظفين.",
   // App shelf
@@ -311,7 +311,7 @@ export const uiArabic: Record<string, string> = {
   "Book a court and tournaments": "حجز ملعب والبطولات",
   "Matches and the academy": "المباريات والأكاديمية",
   "Top locations": "أفضل الأماكن",
-  "The Maker's Market · open source": "The Maker's Market · مفتوح المصدر",
+  "The Maker's Market · open source": "سوق الصنّاع · مفتوح المصدر",
   "A shop where every piece names its maker.": "متجر تحمل فيه كل قطعة اسم صانعها.",
   "Flutter · BLoC · English and Arabic · works offline": "Flutter · BLoC · العربية والإنجليزية · يعمل دون اتصال",
   "Header and product search": "العنوان والبحث عن المنتجات",
@@ -354,4 +354,5 @@ export const uiArabic: Record<string, string> = {
   "Next.js App Router pages on Vercel, deployed on every merge": "صفحات Next.js App Router على Vercel، تُنشر مع كل دمج",
   Tabkha: "طبخة",
   SANAD: "سند",
+  "The Maker's Market": "سوق الصنّاع",
 };
