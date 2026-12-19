@@ -176,7 +176,7 @@ export function HandWallHero({ onPalette }: { onPalette: () => void }) {
               }}
             >
               <span aria-hidden="true" style={{ background: s.dot }} />
-              {s.name}
+              {t(s.name)}
             </button>
           ))}
           {!reduced && (
@@ -211,7 +211,7 @@ export function HandWallHero({ onPalette }: { onPalette: () => void }) {
         <div className="hw-shadow" aria-hidden="true" />
         <div className="hw-sway">
           <div className="hw-tilt" style={{ transform: `rotateY(${tilt.ty}deg) rotateX(${tilt.tx}deg)` }}>
-            <div className="hw-phone" role="img" aria-label={`${t("A phone showing")} ${cur.name}`}>
+            <div className="hw-phone" role="img" aria-label={`${t("A phone showing")} ${t(cur.name)}`}>
               {[-14, -12, -10, -8, -6, -4, -2].map((z, i) => (
                 <div
                   key={z}

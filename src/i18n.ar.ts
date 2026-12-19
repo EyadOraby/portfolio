@@ -251,8 +251,8 @@ export const uiArabic: Record<string, string> = {
   "AISU: steel prices, statistics and industry news, in Arabic and English.": "AISU: أسعار الصلب والإحصاءات وأخبار الصناعة، بالعربية والإنجليزية.",
   "RSVP Studio: invitation pages with replies, meals and a dashboard.": "RSVP Studio: صفحات دعوة مع الردود والوجبات ولوحة تحكم.",
   "The Maker's Market: Egyptian crafts, every piece naming its workshop.": "The Maker's Market: حِرف مصرية، وكل قطعة تحمل اسم ورشتها.",
-  "Tabkha: customers, restaurant kitchens and admins in one food app.": "Tabkha: العملاء ومطابخ المطاعم والمشرفون في تطبيق طعام واحد.",
-  "SANAD: public services for people with disabilities, with a staff portal.": "SANAD: خدمات عامة لذوي الإعاقة، مع بوابة للموظفين.",
+  "Tabkha: customers, restaurant kitchens and admins in one food app.": "طبخة: العملاء ومطابخ المطاعم والمشرفون في تطبيق طعام واحد.",
+  "SANAD: public services for people with disabilities, with a staff portal.": "سند: خدمات عامة لذوي الإعاقة، مع بوابة للموظفين.",
   // App shelf
   "The shelf": "رف التطبيقات",
   "Store apps I built at Apes Solutions, Talento and Status Strong, as they look on the stores.":
@@ -319,7 +319,7 @@ export const uiArabic: Record<string, string> = {
   "Craft filters": "تصفية الحِرف",
   "Popular pieces, priced in pounds": "القطع الأكثر طلبًا بالجنيه",
   "Tab bar: shop, wishlist, cart, orders": "شريط التبويب: المتجر والمفضلة والسلة والطلبات",
-  "Tabkha · open source": "Tabkha · مفتوح المصدر",
+  "Tabkha · open source": "طبخة · مفتوح المصدر",
   "One food app for customers, kitchens and admins.": "تطبيق طعام واحد للعملاء والمطابخ والمشرفين.",
   "Flutter · Riverpod · Hive · Firebase Auth": "Flutter · Riverpod · Hive · Firebase Auth",
   "Greeting and search": "الترحيب والبحث",
@@ -352,4 +352,6 @@ export const uiArabic: Record<string, string> = {
   "Sections the host orders in a live-preview builder, from five event templates": "أقسام يرتبها المضيف في منشئ بمعاينة مباشرة، من خمسة قوالب للمناسبات",
   "The day's schedule": "جدول اليوم",
   "Next.js App Router pages on Vercel, deployed on every merge": "صفحات Next.js App Router على Vercel، تُنشر مع كل دمج",
+  Tabkha: "طبخة",
+  SANAD: "سند",
 };

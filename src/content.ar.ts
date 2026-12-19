@@ -5,6 +5,7 @@
  */
 
 export const profileAr = {
+  name: "إياد عرابي",
   role: "مهندس برمجيات Flutter · Apes Solutions",
   tagline: "أبني تطبيقات موبايل تصل إلى App Store، وتبقى هناك.",
   summary:
@@ -114,7 +115,7 @@ export const labelsAr: Record<string, string> = {
 
 export const projectsAr: Record<
   string,
-  { context?: string; tagline?: string; problem?: string; approach?: string; outcome?: string; highlights?: string[] }
+  { name?: string; context?: string; tagline?: string; problem?: string; approach?: string; outcome?: string; highlights?: string[] }
 > = {
   "rsvp-studio": {
     context: "منتج · يعمل الآن",
@@ -162,6 +163,7 @@ export const projectsAr: Record<
     highlights: ["عنوان بخط يدوي وخط كلاسيكي وإحساس دعوة مطبوعة", "تأكيد حضور مع الوجبات والاحتياجات الغذائية ورسالة", "إضافة إلى التقويم وجدول اليوم"],
   },
   tabkha: {
+    name: "طبخة",
     context: "شخصي · عرض مباشر",
     tagline: "تطبيق طعام بثلاثة أطراف: العملاء يطلبون ويطبخون، والمطاعم تدير مطابخها، والإدارة تدير المنصة.",
     problem: "طلب الأكل البيتي يحتاج أكثر من قائمة: المطاعم تحتاج إدارة الطلبات والمخزون، والمنصة تحتاج مراجعة المطاعم، والمتحدثون بالعربية يحتاجون تجربة كاملة.",
@@ -170,6 +172,7 @@ export const projectsAr: Record<
     highlights: ["مراحل الطلب من الإرسال إلى التوصيل مع الإلغاء والتقييم", "لوحة المطعم: لوحة الطلبات وتوفر الأطباق والتقييمات", "لوحة المنصة: الموافقات وترتيب المبيعات وكل الطلبات"],
   },
   sanad: {
+    name: "سند",
     context: "مشروع التخرج",
     tagline: "خدمات حكومية وطبية ووظيفية لذوي الإعاقة، مع بوابة للموظفين.",
     problem: "الخدمات العامة اليومية في مصر موزعة بين المكاتب والهواتف والمواقع، وأغلبها صعب الاستخدام لذوي الإعاقة.",
@@ -179,7 +182,7 @@ export const projectsAr: Record<
   },
 };
 
-export const proAppsAr: Record<string, { category?: string; summary?: string; role?: string }> = {
+export const proAppsAr: Record<string, { name?: string; category?: string; summary?: string; role?: string }> = {
   "spark-entertainment": {
     category: "حجوزات ورياضة",
     summary: "اكتشف واحجز الرياضات والمغامرات وجلسات العافية والتجارب. قوائم أماكن وفعاليات وحصص، ودفع آمن، واشتراكات مدفوعة.",
@@ -209,7 +212,7 @@ export const proAppsAr: Record<string, { category?: string; summary?: string; ro
   "spark-merchant": { category: "أدوات أعمال", summary: "الجانب الخاص بالتجار في Spark: الحجوزات القادمة وبيانات العملاء والتحديثات المباشرة للأماكن." },
   riseup: { category: "فعاليات", summary: "التطبيق المرافق لقمة RiseUp لريادة الأعمال: البرنامج والمتحدثون وورش العمل والعارضون." },
   "padbol-egypt": { category: "حجوزات ورياضة", summary: "احجز ملاعب البادبول بلمسات قليلة: أقرب موقع والمواعيد المتاحة وحجوزاتك." },
-  tamreena: { category: "صحة ولياقة", summary: "خطط تمارين مخصصة وخطط وجبات شخصية وتتبع للتقدم في تطبيق واحد." },
+  tamreena: { name: "تمرينة", category: "صحة ولياقة", summary: "خطط تمارين مخصصة وخطط وجبات شخصية وتتبع للتقدم في تطبيق واحد." },
   footfit: { category: "حجوزات ورياضة", summary: "تدريب كرة القدم: احجز الجلسات واشترِ الباقات وسجل حضورك برمز QR واكسب المكافآت." },
   "bullsports-club": { category: "حجوزات ورياضة", summary: "تطبيق نادٍ متعدد الرياضات: اعرف الرياضات في كل فرع واحجز ملعبًا في ثوانٍ." },
   "smash-padel": { category: "حجوزات ورياضة", summary: "تطبيق حجز أكاديمية Smash Padel في الشيخ زايد: الفروع والمدربون وباقات التدريب." },
