@@ -787,6 +787,7 @@ if (isAr) {
   }
   for (const a of proApps) {
     const x = ar.proAppsAr[a.slug];
+    if (x?.name) a.name = x.name;
     if (x?.category) a.category = x.category;
     if (x?.summary) a.summary = x.summary;
     if (x?.role) a.role = x.role;

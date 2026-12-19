@@ -707,55 +707,48 @@ button.widget:hover {
 
 .insight-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
   gap: 0.9rem;
   margin-top: 1.6rem;
 }
 
-/* Each side project as a card in its own colour, its screen floating out of it. */
+/* Each side project as a card in its own colour, its screen centred and floating above the name. */
 .insight-card {
   position: relative;
   isolation: isolate;
-  display: grid;
-  align-content: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 0.2rem;
-  min-height: 14rem;
-  padding: 1rem;
+  padding: 1.2rem 1rem 1rem;
   overflow: hidden;
   border-radius: 22px;
   border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   background:
-    radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 62%),
+    radial-gradient(90% 70% at 50% 25%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
     var(--surface);
   color: var(--text);
+  text-align: center;
   text-decoration: none;
   transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 
 .insight-card img {
-  position: absolute;
-  z-index: -1;
-  inset-inline-end: -0.6rem;
-  top: 0.8rem;
+  display: block;
+  margin-bottom: 0.9rem;
   border-radius: 14px;
-  box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.7);
-  transform: rotate(8deg);
+  box-shadow: 0 22px 40px -16px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.06);
   transition: transform 0.6s var(--ease);
   animation: insight-float 6s ease-in-out infinite;
   animation-delay: var(--delay, 0ms);
 }
 
 .insight-card img.is-phone {
-  width: 3.9rem;
+  width: min(6.4rem, 62%);
 }
 
 .insight-card img.is-wide {
-  width: 8rem;
-  top: 1.2rem;
-}
-
-[dir="rtl"] .insight-card img {
-  transform: rotate(-8deg);
+  width: 92%;
 }
 
 .insight-card:hover,
@@ -766,7 +759,7 @@ button.widget:hover {
 }
 
 .insight-card:hover img {
-  transform: rotate(3deg) translateY(-6px) scale(1.04);
+  transform: translateY(-6px) scale(1.04);
 }
 
 .insight-card-name,
@@ -778,6 +771,7 @@ button.widget:hover {
 .insight-card-name {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
   font-weight: 600;
 }
@@ -1238,11 +1232,15 @@ html[dir="rtl"] .pager svg {
   padding: 1.25rem;
   overflow: hidden;
   border-radius: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  /* Glass: a near-invisible edge, a faint frosted fill and a soft highlight along the top. */
+  border: 1px solid rgba(255, 255, 255, 0.025);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.006));
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   box-shadow:
-    0 50px 90px -50px rgba(0, 0, 0, 0.85),
-    0 18px 40px -30px rgba(0, 0, 0, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 50px 90px -50px rgba(0, 0, 0, 0.8),
+    0 18px 40px -30px rgba(0, 0, 0, 0.55);
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 
@@ -1272,6 +1270,7 @@ html[dir="rtl"] .pager svg {
 .bento .widget:focus-within {
   transform: translateY(-4px);
   box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 70px 120px -55px rgba(0, 0, 0, 0.9),
     0 24px 50px -32px rgba(0, 0, 0, 0.7);
 }
@@ -1295,3 +1294,22 @@ html[dir="rtl"] .pager svg {
   }
 }
 
+
+/* The sections at the bottom match the glass cards above: a near-invisible edge, a faint frosted
+   fill, a soft highlight along the top and a wide, spread shadow. */
+.say-hello {
+  border-radius: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.025);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.006));
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 50px 90px -50px rgba(0, 0, 0, 0.8),
+    0 18px 40px -30px rgba(0, 0, 0, 0.55);
+}
+
+.insight {
+  border-top-color: rgba(255, 255, 255, 0.035);
+  border-bottom-color: rgba(255, 255, 255, 0.035);
+}

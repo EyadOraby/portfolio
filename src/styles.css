@@ -3711,3 +3711,19 @@ a.widget:active {
 .drag-lane {
   height: 5rem;
 }
+
+/* No scroll bars anywhere: the page and every sliding row still scroll by touch, trackpad,
+   wheel and keyboard; only the bars themselves are hidden. */
+html,
+body,
+* {
+  scrollbar-width: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
