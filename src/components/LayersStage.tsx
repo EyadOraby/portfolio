@@ -57,42 +57,16 @@ const FEATURED: { slug: string; eyebrow: string; title: string; note: string; la
     ],
   },
   {
-    slug: "sanad",
-    eyebrow: "SANAD · open source",
-    title: "Public services anyone can use.",
-    note: "Flutter · Dart 3 · Material 3 · accessibility settings app-wide",
+    slug: "rsvp-studio",
+    eyebrow: "RSVP Studio · live on Vercel",
+    title: "An invitation page, built in layers.",
+    note: "Next.js · TypeScript · Prisma · Postgres · Tailwind · 160+ tests in CI",
     layers: [
-      { label: "App bar and accessibility menu", how: "Text size, high contrast, bold text and reduced motion apply to every screen", a: 0, b: 0.09 },
-      { label: "What's new", how: "Material 3 cards drawn from one services catalog", a: 0.09, b: 0.34 },
-      { label: "Service categories", how: "Government, medical and job services share the same catalog", a: 0.34, b: 0.62 },
-      { label: "More services", how: "Bookings, requests and applications live in one store, each with a status to track", a: 0.62, b: 0.92 },
-      { label: "Tab bar: home, government, medical, jobs, activity", how: "Staff move requests on from a responsive web portal", a: 0.92, b: 1 },
-    ],
-  },
-  {
-    slug: "makers-market",
-    eyebrow: "The Maker's Market · open source",
-    title: "A shop where every piece names its maker.",
-    note: "Flutter · BLoC · Dio · Hive · CustomPainter · English and Arabic",
-    layers: [
-      { label: "Header and product search", how: "BLoC and Cubit over repositories; the catalogue comes from the site, then a cached copy, then a bundled one", a: 0, b: 0.2 },
-      { label: "Meet the makers banner", how: "A brand of its own: clay, indigo and sand, Fraunces with Amiri for Arabic", a: 0.2, b: 0.43 },
-      { label: "Craft filters", how: "Run on the local catalogue, so the shop opens offline", a: 0.43, b: 0.5 },
-      { label: "Popular pieces, priced in pounds", how: "Product art drawn in code with CustomPainter, in one cut-paper style", a: 0.5, b: 0.92 },
-      { label: "Tab bar: shop, wishlist, cart, orders", how: "Prices from one tested CartSummary; saved data behind a small KeyValueStore on Hive", a: 0.92, b: 1 },
-    ],
-  },
-  {
-    slug: "tabkha",
-    eyebrow: "Tabkha · open source",
-    title: "One food app for customers, kitchens and admins.",
-    note: "Flutter · Riverpod · Firebase Auth · Hive · REST",
-    layers: [
-      { label: "Greeting and search", how: "One Flutter codebase with views for customers, restaurant kitchens and admins", a: 0, b: 0.27 },
-      { label: "Live order tracker", how: "A Riverpod FoodStore holds restaurants, menus, orders and reviews", a: 0.27, b: 0.37 },
-      { label: "Cuisine filters", how: "Data sits behind a storage interface, on Hive; sign-in through Firebase Auth", a: 0.37, b: 0.44 },
-      { label: "Top rated near you", how: "Ratings and reviews come from the same FoodStore", a: 0.44, b: 0.92 },
-      { label: "Tab bar: order, recipes, orders, account", how: "Admin consoles switch from a bottom bar on phones to a navigation rail on wide screens", a: 0.92, b: 1 },
+      { label: "Names and date", how: "Type and colours from the event's design preset, one of twelve", a: 0, b: 0.24 },
+      { label: "When and where", how: "Event details kept in Postgres through Prisma", a: 0.24, b: 0.34 },
+      { label: "Reply and add to calendar", how: "The reply form and the API share one zod validation, checked on the server", a: 0.34, b: 0.44 },
+      { label: "Our story", how: "Sections the host orders in a live-preview builder, from five event templates", a: 0.44, b: 0.66 },
+      { label: "The day's schedule", how: "Next.js App Router pages on Vercel, deployed on every merge", a: 0.66, b: 1 },
     ],
   },
 ];
@@ -107,12 +81,14 @@ const GENERIC: Layer[] = [
 const Z = [150, 105, 65, 35, 190];
 
 /** Everything the picker offers: the open-source products first, then the store apps. */
+const FIRST = ["arab-steel-summit", "egypt-international-boat-show"];
 const PICKS = [
+  ...proApps.filter((a) => FIRST.includes(a.slug)).map((a) => ({ slug: a.slug, name: a.name, dot: a.colors.accent })),
   ...["rsvp-studio", "collector", "makers-market", "tabkha", "sanad"].flatMap((slug) => {
     const p = projects.find((x) => x.slug === slug);
     return p ? [{ slug, name: p.name, dot: p.accent }] : [];
   }),
-  ...proApps.filter((a) => SHOTS[a.slug]).map((a) => ({ slug: a.slug, name: a.name, dot: a.colors.accent })),
+  ...proApps.filter((a) => SHOTS[a.slug] && !FIRST.includes(a.slug)).map((a) => ({ slug: a.slug, name: a.name, dot: a.colors.accent })),
 ];
 
 const SCREEN_W = 260;
@@ -154,7 +130,7 @@ export function LayersStage() {
   const [, setTick] = useState(0);
   const [box, setBox] = useState({ w: 600, h: 700 });
   const [reduced, setReduced] = useState(false);
-  const [pick, setPick] = useState({ slug: "rsvp-studio", prev: "rsvp-studio", at: -1e9 });
+  const [pick, setPick] = useState({ slug: "arab-steel-summit", prev: "arab-steel-summit", at: -1e9 });
   const [hover, setHover] = useState(-1);
 
   const pickAt = useRef(-1e9);
@@ -469,7 +445,7 @@ export function LayersStage() {
           <nav className="layers-steps" aria-label={t("Apps in this section")}>
             {FEATURED.map((f, i) => (
               <button key={f.slug} type="button" aria-current={step === i ? "step" : undefined} onClick={() => goTo(i)}>
-                <bdi>{f.slug === "makers-market" ? "Maker's Market" : PICKS.find((x) => x.slug === f.slug)?.name}</bdi>
+                <bdi>{PICKS.find((x) => x.slug === f.slug)?.name}</bdi>
               </button>
             ))}
             <button type="button" aria-current={step === SEGS ? "step" : undefined} onClick={() => goTo(SEGS)}>
