@@ -317,18 +317,44 @@
 @media (max-width: 899px) {
   .hw {
     grid-template-columns: minmax(0, 1fr);
-    padding-top: 40px;
+    padding-top: calc(40px + clamp(2.5rem, 7vw, 6rem));
     gap: 0;
   }
 
+  /* Phones: smaller screenshots, so the wall fills the whole hero edge to edge, and a lighter
+     fade, so it stays visible behind the text. */
   .hw-wall {
-    inset-inline-start: -10%;
-    top: -10%;
+    inset-inline-start: -30%;
+    top: -4%;
+    gap: 12px;
+    /* Flat at a slight angle: tilting it in 3D on a narrow screen left gaps at the sides. */
+    transform: rotateZ(8deg) !important;
+  }
+
+  .hw-col {
+    transform: none !important;
+  }
+
+  .hw-col {
+    flex-basis: 128px;
+  }
+
+  .hw-col-track {
+    gap: 12px;
+  }
+
+  .hw-col-track img {
+    width: 128px;
+    border-radius: 16px;
   }
 
   .hw-fade,
   [dir="rtl"] .hw-fade {
-    background: linear-gradient(180deg, rgba(8, 9, 13, 0.92) 0%, rgba(8, 9, 13, 0.82) 56%, rgba(8, 9, 13, 0.4) 78%, var(--bg) 100%);
+    background: linear-gradient(180deg, rgba(8, 9, 13, 0.78) 0%, rgba(8, 9, 13, 0.62) 55%, rgba(8, 9, 13, 0.35) 80%, var(--bg) 100%);
+  }
+
+  .hw-copy {
+    text-shadow: 0 2px 18px rgba(8, 9, 13, 0.85);
   }
 
   .hw-stage {
